@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 16.12.2026 · Version **1.63**
+Stand: 16.12.2026 · Version **1.64**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.63), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.64), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -121,11 +121,12 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **Verdeckte Eingabe** am Hauptgerät (für den Fernseher): eigenes Zahlenfeld; angezeigt wird nur „🔒 Tipp verdeckt eingegeben“, und jeder Tastendruck vibriert kurz.
 
 ### Handys (Mehrspieler)
-- Verbindung über **WebRTC/PeerJS 1.5.4** (inline eingebettet). Der Quizmaster öffnet einen **Raum mit 4-stelligem Code**.
+- Verbindung über **WebRTC/PeerJS 1.5.4** (inline eingebettet). Der Quizmaster öffnet einen **Raum mit 6-stelligem Code** (seit 1.64, sicherer Zufall; Beitritt akzeptiert 4–8 Zeichen).
 - **QR-Code pro Team**: Mit der Handy-Kamera scannen öffnet die App, verbindet sich und legt das Team fest (URL `?join=CODE&t=<Teamnummer>`).
 - Handys zeigen die Frage und je nach Stufe **A/B/C/D-Knöpfe**; Joker und Antworthilfen können vom Handy gezogen werden. Ein Team kann seinen **Namen vom Handy ändern**.
 - **🎯 Schätz-Handy** (eigener QR-Code, `t=E`): ein Handy für alle Teams, nur für Schätzfragen. Es wird reihum weitergegeben, am Fernseher sieht man nur, wer schon getippt hat.
 - Handys merken sich ihr Team über eine feste Team-ID, sodass sie auch nach dem Ausscheiden eines anderen Teams beim richtigen Team bleiben.
+- **Türsteher (seit 1.64):** Jedes Handy hat eine zufällige Geräte-ID (`xqdev`) und schickt sie bei `hi` mit. Der Quizmaster nimmt ein Handy erst nach `hi` auf (vorher keine Daten, keine Wirkung), höchstens 24 Handys, höchstens 40 Nachrichten in 10 s pro Handy. Knopf **„🔒 Keine neuen Handys zulassen“**: unbekannte Geräte werden abgewiesen, bekannte dürfen sich neu verbinden. **Entfernte** Handys bleiben für diesen Raum gesperrt. Gespeichert in `xqgate` (gilt pro Raumcode).
 - Der Quizmaster sieht eine Liste der verbundenen Handys (mit Versionswarnung) und kann Handys entfernen. Bei unterschiedlicher Version zeigen die Handys einen Knopf „Neu laden“.
 - ICE-Server: Google-STUN ×3, Cloudflare-STUN, PeerJS-TURN (`peerjs`/`peerjsp`).
 - **Bekanntes Problem:** Schul-, Firmen- und Gäste-WLANs blockieren oft direkte Verbindungen (Client-Isolation). Lösung: **WLAN am Handy aus und mobile Daten nutzen**, oder das Quizmaster-Handy macht einen **Hotspot**. Ein aufklappbarer Hinweis „📶 Verbindung klappt nicht? Tipps“ erklärt das in der App und öffnet sich bei Fehlschlägen automatisch. Bestätigt: Mit ausgeschaltetem WLAN verbanden sich alle Handys.
@@ -150,7 +151,8 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - Schätzen: `estOpen()`, `estAnnounce()`, `estDraw()`, `estPlan()` (Zufallszeitpunkte), `estRank()`.
 - Netzwerk: `hostStart()`, `joinStart()`, `snapState()` (Zustand an Handys), `onAct()` (Nachrichten vom Handy: `hi`, `name`, `est`, `esskip`, `act`), `plDraw()`, `plEst()`, `plEs()` (Schätz-Handy).
 - `KV`/`kvg`/`kvs` = sicherer Zugriff auf localStorage. `cfgGet()`/`cfgApply()` für Export/Import.
-- Tests können per `window.QZ_PEER={host:'127.0.0.1',port:9000,path:'/',secure:false}` einen lokalen PeerJS-Server nutzen (`npm i peer`, `PeerServer({port:9000,path:'/'})`).
+- Tests können per `window.QZ_PEER={host:'127.0.0.1',port:9000,path:'/',secure:false}` einen lokalen PeerJS-Server nutzen (`npm i peer`, `PeerServer({port:9000,path:'/'})`). **Achtung CSP:** Die gebaute `index.html` erlaubt nur `0.peerjs.com`. Für den lokalen Test eine Kopie mit erweitertem `connect-src` (`http://127.0.0.1:9000 ws://127.0.0.1:9000`) anlegen und nicht einchecken.
+- Sicherheit: Alles, was von Handys, aus dem Speicher, aus Links (`#xq:`) oder aus Sicherungsdateien kommt, ist nicht vertrauenswürdig. In `innerHTML` nur mit `esc()` bzw. als Zahl (`+x||0`) einsetzen. Geladene Spielstände laufen durch `sanSt()`, Namen durch `cleanN()`.
 
 ## 7. Entscheidungen und Wünsche des Auftraggebers
 
@@ -167,6 +169,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 
 - Name „Quizmas“: keine Garantie, dass er frei ist; bisher privat und nicht kommerziell genutzt.
 - Alle Fragen und Texte sind selbst formuliert. Timer-Lieder sind selbst synthetisiert (Melodien gemeinfreier Weihnachtslieder; geprüft 1.60: alle 11 Melodien sind gemeinfrei, „Carol of the Bells“ = Leontovych, †1921). Neue Timer-Lieder nur mit gemeinfreien Melodien (nicht z. B. „Last Christmas“, „Rudolph“, „Let It Snow“). Applaus ist CC0. Lizenzhinweise für PeerJS, qrcode-generator, jsQR, Schriften und Applaus stehen unter Info → 📜 Lizenzhinweise.
+- **Sicherheit (1.64):** Content-Security-Policy per Meta-Tag, von `build.py` erzeugt (Skripte nur per SHA-256-Prüfsumme, Netz nur zu `0.peerjs.com`, keine Formulare/Plugins). Inline-Event-Handler (`onclick=` im HTML) sind deshalb verboten, `build.py` prüft das. Eingebettete Bibliotheken ohne bekannte Lücken (npm audit 16.12.2026: PeerJS 1.5.4, qrcode-generator 1.4.4, jsQR 1.4.0). GitHub-Konto unbedingt mit Zwei-Faktor-Anmeldung schützen, da Updates von dort an alle installierten Apps gehen.
 - In der App gibt es keine Konten, keine Werbung und kein Tracking. Daten bleiben im Browser. Handy-Verbindungen laufen direkt zwischen den Geräten (der öffentliche PeerJS-Server vermittelt nur den Verbindungsaufbau). Externe Abrufe gibt es nur beim Spielen mit Handys: PeerJS-Vermittlung, STUN-Server (Google, Cloudflare) und ggf. PeerJS-TURN. Schriften werden seit 1.60 mitgeliefert (vorher Google Fonts).
 - Info-Abschnitt mit Haftungsausschluss und Firmenhinweis (GeTeBe).
 
@@ -190,6 +193,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.61** Spielfeld mit 1 oder 2 Kategorien (bis 16 bzw. 12 Fragen je Kategorie), Solo-Spiel mit einem Team
 - **1.62** +383 Fragen in Weihnachtsmann & Co., Weihnachten in Deutschland, Heiße Getränke, Bücher & Märchen und Silvester & Neujahr (jetzt je über 100; insgesamt 3.462 in 67 Kategorien)
 - **1.63** Teilen-Knopf (Web Share, Link kopieren, QR-Code) auf Startseite, unter Info und auf den Spieler-Handys
+- **1.64** Sicherheit: 6-stelliger Raumcode, „Keine neuen Handys zulassen“, entfernte Handys bleiben draußen, Prüfung von Spielständen/Links/Sicherungsdateien, Content-Security-Policy
 
 ## 10. Testen
 

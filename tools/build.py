@@ -26,6 +26,25 @@ for f in fonts: assert f'url("fonts/{f}")' in one, f'Schrift {f} wird in src nic
 def b64(f): return 'data:font/woff2;base64,'+base64.b64encode(open(os.path.join(FD,f),'rb').read()).decode()
 off=re.sub(r'url\("fonts/([\w.-]+\.woff2)"\)',lambda m:'url("'+b64(m.group(1))+'")',one)
 assert 'url("fonts/' not in off
+# Sicherheit: Content-Security-Policy. Erlaubt nur die eingebetteten Skripte (per SHA-256-Prüfsumme),
+# keine fremden Skripte, Formulare oder Frames. Netzverbindungen nur zur PeerJS-Vermittlung (Handy-Verbindung).
+# Die WebRTC-Verbindungen selbst (STUN/TURN) fallen nicht unter connect-src.
+import hashlib
+PEERJS_HOSTS='https://0.peerjs.com wss://0.peerjs.com'
+def csp(html):
+  assert 'http-equiv="Content-Security-Policy"' not in html
+  scripts=re.findall(r'<script>(.*?)</script>',html,flags=re.S)
+  assert len(scripts)==html.count('<script'), 'Nur einfache <script>-Blöcke ohne Attribute erlaubt'
+  assert not re.search(r'<[a-zA-Z][^>]*\son[a-z]+\s*=',html.split('<script>')[0]), 'Inline-Event-Handler (onclick=…) im HTML gefunden'
+  hs=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode()+"'" for x in scripts)
+  pol=("default-src 'self'; script-src 'self' "+hs+"; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+       "font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' "+PEERJS_HOSTS+"; worker-src 'self'; "
+       "manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'")
+  # charset bleibt ganz vorn (muss in den ersten 1024 Bytes stehen), direkt danach die Policy, vor allen Skripten
+  assert '<meta charset="utf-8">\n' in html
+  html=html.replace('<meta charset="utf-8">\n','',1)
+  return html.replace('<head>','<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+pol+'">',1)
+off=csp(off)
 os.makedirs(os.path.join(R,'dist'),exist_ok=True)
 open(os.path.join(R,f'dist/Quizmas v{ver}.html'),'w',encoding='utf-8').write(off)
 OD=os.path.join(R,'fonts');os.makedirs(OD,exist_ok=True)
@@ -33,7 +52,7 @@ for f in os.listdir(OD):
   if f not in os.listdir(FD): os.remove(os.path.join(OD,f))
 for f in os.listdir(FD): shutil.copyfile(os.path.join(FD,f),os.path.join(OD,f))
 head='<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d3326"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quizmas"><script>window.QZ_PWA=true</script>'
-open(os.path.join(R,'index.html'),'w',encoding='utf-8').write(one.replace('<head>','<head>'+head,1))
+open(os.path.join(R,'index.html'),'w',encoding='utf-8').write(csp(one.replace('<head>','<head>'+head,1)))
 json.dump({"name":"Quizmas – Das Weihnachtsquiz","short_name":"Quizmas","description":"Weihnachtsquiz im Jeopardy-Stil für die ganze Familie","start_url":"./","scope":"./","id":"./","display":"standalone","orientation":"any","background_color":"#0d3326","theme_color":"#0d3326","lang":"de",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(os.path.join(R,'manifest.webmanifest'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 open(os.path.join(R,'sw.js'),'w',encoding='utf-8').write('''/* Quizmas Service Worker – Version %s */
