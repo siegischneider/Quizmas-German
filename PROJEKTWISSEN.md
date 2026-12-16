@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 16.12.2026 · Version **1.65**
+Stand: 16.12.2026 · Version **1.66**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.65), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.66), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -135,7 +135,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **Fernseher-Ansicht** nur im Querformat; schwebendes **TV-Symbol unten rechts** für Vollbild (durchgestrichen = Vollbild beenden).
 - Schutz vor versehentlichem Schließen: Zurück-Taste fragt nach, Wake-Lock (Bildschirm bleibt an), Overscroll gesperrt. Beim Drehen gehen keine Daten verloren.
 - **Alle Einstellungen, Teams und Spielstände werden gespeichert** (localStorage-Schlüssel beginnen mit `xq…`).
-- **„Was ist neu?“**: Nach einem Update erscheint einmal ein Fenster mit allen `NEU`-Einträgen, die neuer sind als die zuletzt gesehene Version (`xqseen`). Erstnutzer und Spieler-Handys sehen es nicht; wer die App schon vor 1.59 kannte, gilt als „bis 1.55 gesehen“ (`NEU_ERST`). Unter Einstellungen → Info gibt es den Knopf „🎁 Was ist neu?“ mit dem ganzen Verlauf.
+- **„Was ist neu?“** (seit 1.66 standardmäßig **aus**, zuschaltbar in den Einstellungen per „„Was ist neu?“ nach Updates: an“, Schlüssel `xqnews`): Ist es an, erscheint nach einem Update einmal ein Fenster mit allen `NEU`-Einträgen, die neuer sind als die zuletzt gesehene Version (`xqseen`). Erstnutzer und Spieler-Handys sehen es nicht; wer die App schon vor 1.59 kannte, gilt als „bis 1.55 gesehen“ (`NEU_ERST`). Unter Einstellungen → Info gibt es den Knopf „🎁 Was ist neu?“ mit dem ganzen Verlauf.
 - **Einstellungen exportieren/importieren** (Sicherungsdatei).
 - Hinweis bei Aufruf aus einer **App-Vorschau (z. B. WhatsApp-WebView)**: Knopf „In Chrome öffnen“ plus „Link kopieren“ als Rückfall.
 - **📤 Teilen** (seit 1.63): Knopf „Teilen“ in der Werkzeugleiste, „Quizmas weiterempfehlen“ unter Info und „Quizmas teilen“ unten auf den Spieler-Handys. Öffnet einen Dialog mit QR-Code, Link, „Link verschicken …“ (Web Share API, nur wenn der Browser sie kann) und „Link kopieren“. Geteilt wird immer der Online-Link `SHARE_URL` (https://siegischneider.github.io/Quizmas-German/), auch aus der Offline-Datei. Code: `shrOpen()`, `shrClose()`.
@@ -195,6 +195,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.63** Teilen-Knopf (Web Share, Link kopieren, QR-Code) auf Startseite, unter Info und auf den Spieler-Handys
 - **1.64** Sicherheit: 6-stelliger Raumcode, „Keine neuen Handys zulassen“, entfernte Handys bleiben draußen, Prüfung von Spielständen/Links/Sicherungsdateien, Content-Security-Policy
 - **1.65** +394 Fragen in Tiere im Winter, Geschichte des Festes, Frohe Weihnachten auf …, Zahlen rund ums Fest und Pflanzen & Deko (jetzt je über 100; insgesamt 3.856 in 67 Kategorien)
+- **1.66** „Was ist neu?“-Fenster standardmäßig aus, in den Einstellungen zuschaltbar
 
 ## 10. Testen
 
