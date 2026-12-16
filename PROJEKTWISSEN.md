@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 16.12.2026 · Version **1.59**
+Stand: 16.12.2026 · Version **1.60**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -24,7 +24,8 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 | Quellcode | `src/weihnachtsquiz.html` (die ganze App: HTML, CSS, JS in einer Datei; lädt die Fragen per `fetch("fragen.json")`) |
 | Fragen | `src/fragen.json` |
 | Build-Skript | `tools/build.py` |
-| Gebaute PWA | `index.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll`, Icons im Repo-Hauptordner |
+| Schriften | `src/fonts/` (Alfa Slab One, Figtree als woff2, Teilmengen Latein + Latein erweitert, OFL-Lizenztexte). **Nie wieder von Google Fonts laden** (DSGVO, LG München 2022); `build.py` bricht ab, falls ein Google-Fonts-Link auftaucht |
+| Gebaute PWA | `index.html`, `sw.js`, `manifest.webmanifest`, `.nojekyll`, `fonts/` (Kopie von `src/fonts/`, im Service-Worker-Cache), Icons im Repo-Hauptordner. Die Offline-Datei bettet die Schriften als base64 ein |
 | Offline-Einzeldatei | `dist/Quizmas v1.xx.html` (Fragen eingebettet; wird nicht ins Repo eingecheckt, sondern verschickt) |
 | Claude-Artefakt | Zusätzliche Online-Vorschau als Claude-Artefakt (index.html + fragen.json) |
 
@@ -33,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.59), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.60), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -163,8 +164,8 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 ## 8. Rechtliches
 
 - Name „Quizmas“: keine Garantie, dass er frei ist; bisher privat und nicht kommerziell genutzt.
-- Alle Fragen und Texte sind selbst formuliert. Timer-Lieder sind selbst synthetisiert (Melodien gemeinfreier Weihnachtslieder). Applaus ist CC0.
-- In der App gibt es keine Konten, keine Werbung und kein Tracking. Daten bleiben im Browser. Handy-Verbindungen laufen direkt zwischen den Geräten (der öffentliche PeerJS-Server vermittelt nur den Verbindungsaufbau). Externe Abrufe: Google Fonts (Schriften) und PeerJS.
+- Alle Fragen und Texte sind selbst formuliert. Timer-Lieder sind selbst synthetisiert (Melodien gemeinfreier Weihnachtslieder; geprüft 1.60: alle 11 Melodien sind gemeinfrei, „Carol of the Bells“ = Leontovych, †1921). Neue Timer-Lieder nur mit gemeinfreien Melodien (nicht z. B. „Last Christmas“, „Rudolph“, „Let It Snow“). Applaus ist CC0. Lizenzhinweise für PeerJS, qrcode-generator, jsQR, Schriften und Applaus stehen unter Info → 📜 Lizenzhinweise.
+- In der App gibt es keine Konten, keine Werbung und kein Tracking. Daten bleiben im Browser. Handy-Verbindungen laufen direkt zwischen den Geräten (der öffentliche PeerJS-Server vermittelt nur den Verbindungsaufbau). Externe Abrufe gibt es nur beim Spielen mit Handys: PeerJS-Vermittlung, STUN-Server (Google, Cloudflare) und ggf. PeerJS-TURN. Schriften werden seit 1.60 mitgeliefert (vorher Google Fonts).
 - Info-Abschnitt mit Haftungsausschluss und Firmenhinweis (GeTeBe).
 
 ## 9. Versionsgeschichte (Auszug)
@@ -183,6 +184,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.57** +380 Fragen in Bräuche weltweit, Lieder & Musik, Backen & Schlemmen, Baum & Advent und Kurioses (jetzt je über 100; insgesamt 2.693 / 67)
 - **1.58** +386 Fragen in Weihnachtsfilme, Weihnachtsgeschichte, Weihnachtsmärkte, Winter & Schnee und Geschenke & Spielzeug (jetzt je über 100; insgesamt 3.079 in 67 Kategorien)
 - **1.59** Hinweis „Was ist neu?“ nach Updates, Versionsverlauf unter Info
+- **1.60** Schriften lokal statt Google Fonts, Lizenzhinweise (MIT, Apache 2.0, OFL, CC0) unter Info
 
 ## 10. Testen
 
