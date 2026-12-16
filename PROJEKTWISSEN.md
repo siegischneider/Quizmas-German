@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 16.12.2026 · Version **1.60**
+Stand: 16.12.2026 · Version **1.61**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.60), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.61), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -54,7 +54,7 @@ Eine Liste von Kategorien:
 ```json
 {"n": "Kategoriename", "q": [[Stufe, "Frage", "Antwort", "Wusstest du?-Hinweis", ["falsch1","falsch2","falsch3"], "Kurzantwort"], ...]}
 ```
-- **Stufe 1–4** = Schwierigkeit, entspricht den Zeilen 100–400 (bei größeren Feldern wird verteilt).
+- **Stufe 1–4** = Schwierigkeit, entspricht den Zeilen 100–400. Bei mehr als 4 Zeilen (nur mit 1–2 Kategorien) werden die 4 Stufen gleichmäßig auf die Zeilen verteilt; Punkte = Stufe × 100 (`LVL()`/`PTS()`).
 - **Antwort** = ausführliche Lösung (wird beim Aufdecken gezeigt).
 - **Hinweis** („💡 Wusstest du?“) = Zusatzinfo nach dem Aufdecken. **Jede Frage braucht einen.**
 - **3 falsche Antworten** für die Antwortmöglichkeiten. Statt der Liste kann `["#wf"]` stehen, dann ist es eine Wahr-oder-falsch-Frage.
@@ -82,11 +82,12 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 
 ### Spielfeld und Runden
 - Standard: 5 Kategorien × 4 Punktwerte. Feldgröße einstellbar oder „passend zur Teamzahl“, damit jedes Team gleich viele Fragen bekommt (z. B. 3 Teams → 18 Felder).
+- **1 bis 8 Kategorien** (seit 1.61). Bei 1 Kategorie bis 16, bei 2 Kategorien bis 12 Fragen je Kategorie (`MAXR()`), sonst 2–4. Beim Wechsel auf 1–2 Kategorien wird die Zeilenzahl automatisch so gewählt, dass es für alle Teams aufgeht (`bestRows()`). Die Felder einer Kategorie werden dann in mehreren Spalten nebeneinander gezeigt (`SUB()`), damit das Feld auf Handy und TV normal aussieht. Bei vielen Feldern werden bevorzugt Kategorien mit genug Fragen gemischt; zu kleine Kategorien sind in „Kategorien wählen“ ausgegraut.
 - „Kategorien wählen“ zeigt hinter jedem Namen die Fragenzahl. „Neue Runde“ mischt neue Kategorien, „Neues Spiel“ setzt Punkte zurück.
 - „Rückgängig“ macht den letzten Schritt rückgängig.
 
 ### Teams
-- 2 bis **8 Teams**, Namen werden gespeichert. Das Team, das dran ist, wird angezeigt und bekommt die Punkte.
+- 1 bis **8 Teams** (seit 1.61 auch allein mit einem Team), Namen werden gespeichert. Solo-Schätzfragen: Punkte nach Abstand (bis 10 % / 25 % / 50 % daneben = Punkte für Platz 1 / 2 / 3). Das Team, das dran ist, wird angezeigt und bekommt die Punkte.
 - **🎲 Zufällige Weihnachtsnamen**: vergibt allen Teams verschiedene Namen aus 50 weihnachtlichen Namen („Team Christkind“, „Team Bratapfel“ …; schultauglich, z. B. „Kinderpunsch“ statt „Glühwein“).
 - **Startteam:** nach Liste / zufällig (zufällig = bei jedem neuen Spiel und jeder neuen Runde ausgelost).
 - **Reihenfolge:** nach Liste / zufällig (zufällig mischt sofort und bei jedem neuen Spiel). Die Teamleiste zeigt die Teams in Spielreihenfolge.
@@ -185,6 +186,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.58** +386 Fragen in Weihnachtsfilme, Weihnachtsgeschichte, Weihnachtsmärkte, Winter & Schnee und Geschenke & Spielzeug (jetzt je über 100; insgesamt 3.079 in 67 Kategorien)
 - **1.59** Hinweis „Was ist neu?“ nach Updates, Versionsverlauf unter Info
 - **1.60** Schriften lokal statt Google Fonts, Lizenzhinweise (MIT, Apache 2.0, OFL, CC0) unter Info
+- **1.61** Spielfeld mit 1 oder 2 Kategorien (bis 16 bzw. 12 Fragen je Kategorie), Solo-Spiel mit einem Team
 
 ## 10. Testen
 
