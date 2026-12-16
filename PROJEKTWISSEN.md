@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 16.12.2026 · Version **1.74**
+Stand: 16.12.2026 · Version **1.75**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.74), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.75), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -69,8 +69,8 @@ Eine Liste von Kategorien:
 - Jede Kategorie sollte pro Stufe genug Fragen haben (Richtwert ≥ 5).
 - Geeignet für Schüler: keine Alkohol-Anspielungen in Kindernamen, nichts Anstößiges.
 
-### Aktueller Bestand: 5.235 Fragen in 67 Kategorien
-Bräuche weltweit (101), Lieder & Musik (107), Backen & Schlemmen (101), Baum & Advent (101), Kurioses (101), Weihnachtsfilme (103), Weihnachtsgeschichte (102), Weihnachtsmärkte (101), Winter & Schnee (101), Geschenke & Spielzeug (104), Weihnachtsmann & Co. (101), Weihnachten in Deutschland (102), Heiße Getränke (101), Bücher & Märchen (101), Silvester & Neujahr (101), Tiere im Winter (106), Geschichte des Festes (101), Frohe Weihnachten auf … (103), Zahlen rund ums Fest (104), Pflanzen & Deko (102), Wintersport (102), Sterne & Himmel (101), Wahr oder falsch? (102), Kinder-Runde (101), Weihnachts-Hits (101), Rekorde & Superlative (102), Weihnachten im Fernsehen (102), Europa feiert (101), Weihnachtsessen weltweit (101), Gewürze & Zutaten (103), Erzgebirge & Volkskunst (101), Weihnachten in der DDR (105), Wörter & Sprache (105), Weihnachtsbaum-Wissen (103), Wer bin ich? (104), Buchstabensalat (120), Lieder in Emojis (103), Weihnachtsfilme seit 2010 (20), Weihnachts-Hits seit 2010 (15), Weihnachten heute (17), Bibel (30), Weihnachtsstädte Europas (19), Scherzfragen & Rätsel (20), Hauptstädte der Welt (50), Deutschland-Quiz (50), Tierwelt (50), Sprichwörter & Redewendungen (50), Grimms Märchen (47), Zeichentrick & Animation (49), Erfindungen & Entdeckungen (50), Menschlicher Körper (50), Weltall & Planeten (47), Berühmte Bauwerke (49), Musik & Instrumente (50), Sport (48), Essen weltweit (40), Kinderlieder & Kinderbücher (40), Filme in Emojis (38), Polarwelt (35), Süßigkeiten & Naschereien (35), Natur & Pflanzen (35), Kunst & Malerei (34), Mathe & Knobeln (37), Weltgeschichte (40), Heilige & Namenstage (25), Flaggen & Länder (30), Allgemeinwissen (334).
+### Aktueller Bestand: 5.489 Fragen in 67 Kategorien
+Bräuche weltweit (101), Lieder & Musik (107), Backen & Schlemmen (101), Baum & Advent (101), Kurioses (101), Weihnachtsfilme (103), Weihnachtsgeschichte (102), Weihnachtsmärkte (101), Winter & Schnee (101), Geschenke & Spielzeug (104), Weihnachtsmann & Co. (101), Weihnachten in Deutschland (102), Heiße Getränke (101), Bücher & Märchen (101), Silvester & Neujahr (101), Tiere im Winter (106), Geschichte des Festes (101), Frohe Weihnachten auf … (103), Zahlen rund ums Fest (104), Pflanzen & Deko (102), Wintersport (102), Sterne & Himmel (101), Wahr oder falsch? (102), Kinder-Runde (101), Weihnachts-Hits (101), Rekorde & Superlative (102), Weihnachten im Fernsehen (102), Europa feiert (101), Weihnachtsessen weltweit (101), Gewürze & Zutaten (103), Erzgebirge & Volkskunst (101), Weihnachten in der DDR (105), Wörter & Sprache (105), Weihnachtsbaum-Wissen (103), Wer bin ich? (104), Buchstabensalat (120), Lieder in Emojis (103), Weihnachtsfilme seit 2010 (102), Weihnachts-Hits seit 2010 (101), Weihnachten heute (103), Bibel (30), Weihnachtsstädte Europas (19), Scherzfragen & Rätsel (20), Hauptstädte der Welt (50), Deutschland-Quiz (50), Tierwelt (50), Sprichwörter & Redewendungen (50), Grimms Märchen (47), Zeichentrick & Animation (49), Erfindungen & Entdeckungen (50), Menschlicher Körper (50), Weltall & Planeten (47), Berühmte Bauwerke (49), Musik & Instrumente (50), Sport (48), Essen weltweit (40), Kinderlieder & Kinderbücher (40), Filme in Emojis (38), Polarwelt (35), Süßigkeiten & Naschereien (35), Natur & Pflanzen (35), Kunst & Malerei (34), Mathe & Knobeln (37), Weltgeschichte (40), Heilige & Namenstage (25), Flaggen & Länder (30), Allgemeinwissen (334).
 
 Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihnachten in der DDR, Wörter & Sprache, Weihnachten heute, Weihnachtsbaum-Wissen.
 
@@ -200,6 +200,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.71** +397 Fragen in Rekorde & Superlative, Weihnachten im Fernsehen, Europa feiert, Weihnachtsessen weltweit und Gewürze & Zutaten (jetzt je über 100; insgesamt 4.637 in 67 Kategorien)
 - **1.73** +422 Fragen in Erzgebirge & Volkskunst, Weihnachten in der DDR, Wörter & Sprache, Weihnachtsbaum-Wissen und Wer bin ich? – alle jetzt über 100 (insgesamt 5.059)
 - **1.74** +176 Fragen in Buchstabensalat und Lieder in Emojis – beide jetzt über 100 (insgesamt 5.235)
+- **1.75** Etappe 8b: Weihnachtsfilme seit 2010, Weihnachts-Hits seit 2010 und Weihnachten heute auf über 100 Fragen erweitert (+254 Fragen, jetzt 5.489 Fragen).
 
 ## 10. Testen
 
