@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 16.12.2026 · Version **1.78**
+Stand: 16.12.2026 · Version **1.79**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.78), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.79), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -83,6 +83,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 ### Spielfeld und Runden
 - Standard: 5 Kategorien × 4 Punktwerte. Feldgröße einstellbar oder „passend zur Teamzahl“, damit jedes Team gleich viele Fragen bekommt (z. B. 3 Teams → 18 Felder).
 - **1 bis 8 Kategorien** (seit 1.61). Bei 1 Kategorie bis 16, bei 2 Kategorien bis 12 Fragen je Kategorie (`MAXR()`), sonst 2–4. Beim Wechsel auf 1–2 Kategorien wird die Zeilenzahl automatisch so gewählt, dass es für alle Teams aufgeht (`bestRows()`). Die Felder einer Kategorie werden dann in mehreren Spalten nebeneinander gezeigt (`SUB()`), damit das Feld auf Handy und TV normal aussieht. Bei vielen Feldern werden bevorzugt Kategorien mit genug Fragen gemischt; zu kleine Kategorien sind in „Kategorien wählen“ ausgegraut.
+- „Kategorien wählen“ (seit 1.79): Kategorien nach Oberbegriffen gruppiert (`CATG` in `src/weihnachtsquiz.html`, Gruppen auf-/zuklappbar, Zustand in `xqpkc`), innerhalb der Gruppe alphabetisch, mit Suche (`#pkQ`, ignoriert Umlaute/Akzente, findet auch Gruppennamen) und Umschalter „Alle / Nur gewählte“. **Neue Kategorie → Namen in `CATG` eintragen**; fehlt er, landet sie automatisch bei „Weihnachten: Fest & Bräuche“ (Name klingt weihnachtlich) bzw. „Quiz allgemein“.
 - „Kategorien wählen“ zeigt hinter jedem Namen die Fragenzahl. „Neue Runde“ mischt neue Kategorien, „Neues Spiel“ setzt Punkte zurück.
 - „Rückgängig“ macht den letzten Schritt rückgängig.
 
@@ -203,6 +204,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.75** Etappe 8b: Weihnachtsfilme seit 2010, Weihnachts-Hits seit 2010 und Weihnachten heute auf über 100 Fragen erweitert (+254 Fragen, jetzt 5.489 Fragen).
 - **1.76** Etappe 9: Bibel, Weihnachtsstädte Europas, Scherzfragen & Rätsel sowie Heilige & Namenstage auf über 100 Fragen erweitert (+323 Fragen, jetzt 5.812 Fragen). Damit haben alle Weihnachtskategorien über 100 Fragen.
 - **1.78** +200 Fragen in Filme in Emojis – jetzt 238 Fragen (insgesamt 6.012)
+- **1.79** Kategorienauswahl: Oberbegriffe, alphabetisch, Suche, „Alle / Nur gewählte“
 
 ## 10. Testen
 
