@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 16.12.2026 · Version **1.62**
+Stand: 16.12.2026 · Version **1.63**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.62), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.63), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -137,6 +137,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **„Was ist neu?“**: Nach einem Update erscheint einmal ein Fenster mit allen `NEU`-Einträgen, die neuer sind als die zuletzt gesehene Version (`xqseen`). Erstnutzer und Spieler-Handys sehen es nicht; wer die App schon vor 1.59 kannte, gilt als „bis 1.55 gesehen“ (`NEU_ERST`). Unter Einstellungen → Info gibt es den Knopf „🎁 Was ist neu?“ mit dem ganzen Verlauf.
 - **Einstellungen exportieren/importieren** (Sicherungsdatei).
 - Hinweis bei Aufruf aus einer **App-Vorschau (z. B. WhatsApp-WebView)**: Knopf „In Chrome öffnen“ plus „Link kopieren“ als Rückfall.
+- **📤 Teilen** (seit 1.63): Knopf „Teilen“ in der Werkzeugleiste, „Quizmas weiterempfehlen“ unter Info und „Quizmas teilen“ unten auf den Spieler-Handys. Öffnet einen Dialog mit QR-Code, Link, „Link verschicken …“ (Web Share API, nur wenn der Browser sie kann) und „Link kopieren“. Geteilt wird immer der Online-Link `SHARE_URL` (https://siegischneider.github.io/Quizmas-German/), auch aus der Offline-Datei. Code: `shrOpen()`, `shrClose()`.
 - **Installieren**-Knopf (Android über `beforeinstallprompt`) und Anleitung für iPhone/iPad („Zum Home-Bildschirm“). Installiert läuft die App auch offline.
 
 ## 6. Wichtige Code-Stellen in `src/weihnachtsquiz.html`
@@ -188,6 +189,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.60** Schriften lokal statt Google Fonts, Lizenzhinweise (MIT, Apache 2.0, OFL, CC0) unter Info
 - **1.61** Spielfeld mit 1 oder 2 Kategorien (bis 16 bzw. 12 Fragen je Kategorie), Solo-Spiel mit einem Team
 - **1.62** +383 Fragen in Weihnachtsmann & Co., Weihnachten in Deutschland, Heiße Getränke, Bücher & Märchen und Silvester & Neujahr (jetzt je über 100; insgesamt 3.462 in 67 Kategorien)
+- **1.63** Teilen-Knopf (Web Share, Link kopieren, QR-Code) auf Startseite, unter Info und auf den Spieler-Handys
 
 ## 10. Testen
 
