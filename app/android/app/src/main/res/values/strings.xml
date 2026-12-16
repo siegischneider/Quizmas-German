@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Quizmas</string>
+    <string name="title_activity_main">Quizmas</string>
+    <string name="package_name">de.getebe.quizmas</string>
+    <string name="custom_url_scheme">de.getebe.quizmas</string>
+</resources>

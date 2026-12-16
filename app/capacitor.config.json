@@ -1,0 +1,21 @@
+{
+  "appId": "de.getebe.quizmas",
+  "appName": "Quizmas",
+  "webDir": "www",
+  "backgroundColor": "#0d3326",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#0d3326",
+    "scrollEnabled": true
+  },
+  "plugins": {
+    "SystemBars": {
+      "hidden": true,
+      "style": "DARK"
+    }
+  }
+}

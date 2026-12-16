@@ -1,0 +1,23 @@
+{
+  "name": "quizmas-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Quizmas – Das Weihnachtsquiz als Store-App (Capacitor-Hülle um src/weihnachtsquiz.html)",
+  "scripts": {
+    "web": "cd .. && python3 tools/build_app.py",
+    "sync": "npm run web && cap sync",
+    "assets": "capacitor-assets generate --android --ios --iconBackgroundColor '#0d3326' --iconBackgroundColorDark '#0d3326' --splashBackgroundColor '#0d3326' --splashBackgroundColorDark '#0d3326'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/share": "^9.0.2",
+    "@capgo/native-purchases": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
+  }
+}

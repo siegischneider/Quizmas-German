@@ -206,3 +206,15 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - Dünne Kategorien weiter auffüllen (siehe Abschnitt 4).
 - Echter Gerätetest des Schätz-Handys und des Team-Ausscheidens mit verbundenen Handys.
 - Bei Bedarf: mehr Schätzfragen und weitere Emoji-Kategorien.
+
+## 12. Store-App (Google Play / App Store)
+
+- Ordner `app/`: Capacitor-9-Hülle (`appId` **de.getebe.quizmas**, Anbieter GeTeBe GmbH & Co. KG). `app/android` und `app/ios` sind eingecheckt; `app/www` wird gebaut und nicht eingecheckt.
+- `python3 tools/build_app.py` baut `app/www/index.html` aus `src/` (Fragen eingebettet, Schriften als Dateien, komplett offline) und fügt `app/web/app.js` an. Die PWA und die Offline-Datei bleiben davon unberührt (`tools/build.py` wie bisher).
+- `build_app.py` ändert in der App-Version ein paar Stellen per Textersetzung (mit `assert`): `isWV` (die App ist keine WhatsApp-Vorschau), `fsOK` (Vollbild macht die App nativ), `APPURL` (QR-Codes zeigen auf die Online-Version, damit Mitspieler-Handys ohne App per Kamera beitreten). Wenn sich diese Stellen in `src/` ändern, schlägt das Skript fehl und muss angepasst werden.
+- Erkennung im Code: `window.QZ_APP === true`.
+- Nativ: randlos (Systemleisten ausgeblendet, `MainActivity.java` / `UIStatusBarHidden`), Bildschirm bleibt an (`FLAG_KEEP_SCREEN_ON` / `isIdleTimerDisabled`), Kamera-Berechtigung nur für den QR-Scanner, Teilen über `@capacitor/share`, Zurück-Taste → „Quiz verlassen?“ → App schließen.
+- **Trinkgeld** (nur in der Store-App, nicht in PWA/Offline-Datei): In-App-Käufe als Verbrauchsartikel über `@capgo/native-purchases` (StoreKit 2 / Play Billing, ohne Drittanbieter-Server). Produkt-IDs in beiden Stores: `tip_lebkuchen` (0,99 €), `tip_kinderpunsch` (2,99 €), `tip_stollen` (4,99 €). Knopf „💛 Quizmas unterstützen“ unter Info. Seltener Hinweis: frühestens nach der 3. fertig gespielten Runde, höchstens 3-mal, mindestens 60 Tage Abstand, nie nach einem Trinkgeld, nie auf Spieler-Handys, nie während eines offenen Dialogs. Es wird nichts freigeschaltet.
+- Builds: GitHub Actions `App Android` (AAB, signiert mit Upload-Schlüssel aus Secrets) und `App iOS` (macOS-Runner; Simulator-Test oder Archiv + Upload zu TestFlight mit App-Store-Connect-API-Schlüssel). `versionName`/`CFBundleShortVersionString` = Quizmas-Version, Build-Nummer = 100 + Laufnummer.
+- Icons/Splash: Quellen in `app/assets/` (aus dem Logo), neu erzeugen mit `cd app && npm run assets`.
+- Bekannte Grenze: Die Store-App wird seltener aktualisiert als die Online-Version. Spielt ein App-Quizmaster mit Handys, die die neuere Online-Version nutzen, zeigen die Handys die Versionswarnung.

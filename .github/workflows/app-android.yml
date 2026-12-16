@@ -1,0 +1,78 @@
+# Quizmas Store-App für Android bauen (AAB für Google Play).
+# Läuft automatisch bei Änderungen an der App-Hülle und auf Knopfdruck (Actions → „App Android“ → Run workflow).
+# Signiert wird nur, wenn die Secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD gesetzt sind.
+# Optional: Mit PLAY_SERVICE_ACCOUNT_JSON und der Eingabe „play_track“ wird das AAB direkt zu Google Play hochgeladen.
+name: App Android
+on:
+  workflow_dispatch:
+    inputs:
+      play_track:
+        description: "Zu Google Play hochladen (leer = nur bauen): internal, alpha, beta oder production"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: ["app/**", "tools/build_app.py", ".github/workflows/app-android.yml"]
+  pull_request:
+    paths: ["app/**", "tools/build_app.py", ".github/workflows/app-android.yml"]
+concurrency:
+  group: app-android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Web-Inhalt der App bauen (Fragen eingebettet)
+        run: python3 tools/build_app.py
+      - name: Capacitor synchronisieren
+        working-directory: app
+        run: |
+          npm ci
+          npx cap sync android
+      - name: Upload-Schlüssel bereitstellen
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+            echo "QZ_KEYSTORE=$RUNNER_TEMP/upload.keystore" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Keine Signier-Secrets gesetzt – das AAB ist unsigniert (nur Test-Build)."
+          fi
+      - name: AAB bauen
+        working-directory: app/android
+        env:
+          QZ_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          QZ_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          QZ_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          export QZ_BUILD=$((100 + GITHUB_RUN_NUMBER))
+          echo "Version $(cat ../www/version.txt), Build $QZ_BUILD"
+          ./gradlew --no-daemon bundleRelease
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/out/Quizmas-$(cat ../www/version.txt)-$QZ_BUILD.aab"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quizmas-android-aab
+          path: ${{ runner.temp }}/out/*.aab
+          retention-days: 30
+      - name: Zu Google Play hochladen
+        if: github.event_name == 'workflow_dispatch' && inputs.play_track != '' && env.QZ_KEYSTORE != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: de.getebe.quizmas
+          releaseFiles: ${{ runner.temp }}/out/*.aab
+          track: ${{ inputs.play_track }}
+          status: draft
