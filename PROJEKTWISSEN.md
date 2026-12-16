@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 16.12.2026 · Version **1.58**
+Stand: 16.12.2026 · Version **1.59**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -33,10 +33,11 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.58), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.59), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
-3. `python3 tools/build.py` (prüft u. a., dass beide Versionsangaben übereinstimmen).
+   - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
+3. `python3 tools/build.py` (prüft u. a., dass beide Versionsangaben übereinstimmen, und meldet einen fehlenden `NEU`-Eintrag).
 4. JS-Syntax prüfen (z. B. das letzte `<script>` herausziehen und `node --check`).
 5. Testen (Playwright, siehe Abschnitt 10).
 6. Commit und Push auf `main`. GitHub Pages baut automatisch; danach prüfen, ob der Actions-Lauf „success“ ist:
@@ -131,6 +132,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **Fernseher-Ansicht** nur im Querformat; schwebendes **TV-Symbol unten rechts** für Vollbild (durchgestrichen = Vollbild beenden).
 - Schutz vor versehentlichem Schließen: Zurück-Taste fragt nach, Wake-Lock (Bildschirm bleibt an), Overscroll gesperrt. Beim Drehen gehen keine Daten verloren.
 - **Alle Einstellungen, Teams und Spielstände werden gespeichert** (localStorage-Schlüssel beginnen mit `xq…`).
+- **„Was ist neu?“**: Nach einem Update erscheint einmal ein Fenster mit allen `NEU`-Einträgen, die neuer sind als die zuletzt gesehene Version (`xqseen`). Erstnutzer und Spieler-Handys sehen es nicht; wer die App schon vor 1.59 kannte, gilt als „bis 1.55 gesehen“ (`NEU_ERST`). Unter Einstellungen → Info gibt es den Knopf „🎁 Was ist neu?“ mit dem ganzen Verlauf.
 - **Einstellungen exportieren/importieren** (Sicherungsdatei).
 - Hinweis bei Aufruf aus einer **App-Vorschau (z. B. WhatsApp-WebView)**: Knopf „In Chrome öffnen“ plus „Link kopieren“ als Rückfall.
 - **Installieren**-Knopf (Android über `beforeinstallprompt`) und Anleitung für iPhone/iPad („Zum Home-Bildschirm“). Installiert läuft die App auch offline.
@@ -180,6 +182,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.56** neue Kategorie „Allgemeinwissen“ mit 334 Fragen (insgesamt 2.313 / 67)
 - **1.57** +380 Fragen in Bräuche weltweit, Lieder & Musik, Backen & Schlemmen, Baum & Advent und Kurioses (jetzt je über 100; insgesamt 2.693 / 67)
 - **1.58** +386 Fragen in Weihnachtsfilme, Weihnachtsgeschichte, Weihnachtsmärkte, Winter & Schnee und Geschenke & Spielzeug (jetzt je über 100; insgesamt 3.079 in 67 Kategorien)
+- **1.59** Hinweis „Was ist neu?“ nach Updates, Versionsverlauf unter Info
 
 ## 10. Testen
 

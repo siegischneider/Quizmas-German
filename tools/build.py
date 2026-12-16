@@ -11,6 +11,8 @@ h=open(os.path.join(R,'src/weihnachtsquiz.html'),encoding='utf-8').read()
 d=json.load(open(os.path.join(R,'src/fragen.json'),encoding='utf-8'))
 ver=re.search(r'Version (\d+\.\d+)',h).group(1)
 assert f'content="{ver}"' in h, 'meta version passt nicht zur Version im Text'
+nv=re.search(r'const NEU=\[\s*\{v:"([\d.]+)"',h)
+if not nv or nv.group(1)!=ver: print(f'HINWEIS: In src/weihnachtsquiz.html fehlt bei NEU (\u201eWas ist neu?\u201c) ein Eintrag f\u00fcr Version {ver}.')
 data=json.dumps(d,ensure_ascii=False).replace('</','<\\/')
 old='fetch("fragen.json").then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("load").textContent="Die Fragen konnten nicht geladen werden. Bitte Seite neu laden."});'
 assert old in h
