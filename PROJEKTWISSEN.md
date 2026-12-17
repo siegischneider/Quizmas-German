@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 17.12.2026 · Version **1.93**
+Stand: 17.12.2026 · Version **1.94**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.93), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.94), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -217,6 +217,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.92** Wieder bis 16/12 Fragen bei 1/2 Kategorien (Rücknahme von 1.91)
 - **1.87–1.89** Stufe als Emoji (🧑/🧒/👶) mit Tooltip und kurzem Popup · Teambild-Emoji und Teamfarbe pro Team (Einstellungen und Handy, Nachricht `look`, Felder `t.e`/`t.c`, Listen `LOOKE`/`LOOKC`) · Teamkarten in der Punkteleiste in Teamfarbe
 - **1.93** Teambild-Knopf ohne Auswahl zeigt gestrichelten Kreis mit „+“ (`LK0`) statt 🎨 · über 160 Teambild-Emojis
+- **1.94** „Verlassen“ schließt das Fenster, wo der Browser es erlaubt; sonst zurück zur vorigen Seite oder Hinweis zum Schließen (✕, Alt+F4, Strg+W).
 
 ## 10. Testen
 
@@ -236,7 +237,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - `python3 tools/build_app.py` baut `app/www/index.html` aus `src/` (Fragen eingebettet, Schriften als Dateien, komplett offline) und fügt `app/web/app.js` an. Die PWA und die Offline-Datei bleiben davon unberührt (`tools/build.py` wie bisher).
 - `build_app.py` ändert in der App-Version ein paar Stellen per Textersetzung (mit `assert`): `isWV` (die App ist keine WhatsApp-Vorschau), `fsOK` (Vollbild macht die App nativ), `APPURL` (QR-Codes zeigen auf die Online-Version, damit Mitspieler-Handys ohne App per Kamera beitreten). Wenn sich diese Stellen in `src/` ändern, schlägt das Skript fehl und muss angepasst werden.
 - Erkennung im Code: `window.QZ_APP === true`.
-- Nativ: randlos (Systemleisten ausgeblendet, `MainActivity.java` / `UIStatusBarHidden`), Bildschirm bleibt an (`FLAG_KEEP_SCREEN_ON` / `isIdleTimerDisabled`), Kamera-Berechtigung nur für den QR-Scanner, Teilen über `@capacitor/share`, Zurück-Taste → „Quiz verlassen?“ → App schließen.
+- Nativ: randlos (Systemleisten ausgeblendet, `MainActivity.java` / `UIStatusBarHidden`), Bildschirm bleibt an (`FLAG_KEEP_SCREEN_ON` / `isIdleTimerDisabled`), Kamera-Berechtigung nur für den QR-Scanner, Teilen über `@capacitor/share`, Zurück-Taste → „Quiz verlassen?“ → App schließen (Web/PWA: `window.close()`, sonst zurück zur vorigen Seite, sonst Dialog „Tschüss“ mit Schließ-Hinweis, da Browser das Schließen meist nicht erlauben).
 - **Trinkgeld** (nur in der Store-App, nicht in PWA/Offline-Datei): In-App-Käufe als Verbrauchsartikel über `@capgo/native-purchases` (StoreKit 2 / Play Billing, ohne Drittanbieter-Server). Produkt-IDs in beiden Stores: `tip_lebkuchen` (0,99 €), `tip_kinderpunsch` (2,99 €), `tip_stollen` (4,99 €). Knopf „💛 Quizmas unterstützen“ unter Info. Seltener Hinweis: frühestens nach der 3. fertig gespielten Runde, höchstens 3-mal, mindestens 60 Tage Abstand, nie nach einem Trinkgeld, nie auf Spieler-Handys, nie während eines offenen Dialogs. Es wird nichts freigeschaltet.
 - Builds: GitHub Actions `App Android` (AAB, signiert mit Upload-Schlüssel aus Secrets) und `App iOS` (macOS-Runner; Simulator-Test oder Archiv + Upload zu TestFlight mit App-Store-Connect-API-Schlüssel). `versionName`/`CFBundleShortVersionString` = Quizmas-Version, Build-Nummer = 100 + Laufnummer.
 - Icons/Splash: Quellen in `app/assets/` (aus dem Logo), neu erzeugen mit `cd app && npm run assets`.
