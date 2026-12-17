@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 17.12.2026 · Version **1.91**
+Stand: 17.12.2026 · Version **1.92**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.91), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.92), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -82,7 +82,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 
 ### Spielfeld und Runden
 - Standard: 5 Kategorien × 4 Punktwerte. Feldgröße einstellbar oder „passend zur Teamzahl“, damit jedes Team gleich viele Fragen bekommt (z. B. 3 Teams → 18 Felder).
-- **1 bis 8 Kategorien** (seit 1.61). Fragen je Kategorie immer 2–4 (seit 1.91; vorher bei 1–2 Kategorien bis 16/12). Beim Wechsel auf 1–2 Kategorien wird die Zeilenzahl automatisch so gewählt, dass es für alle Teams aufgeht (`bestRows()`). Die Felder einer Kategorie werden dann in mehreren Spalten nebeneinander gezeigt (`SUB()`), damit das Feld auf Handy und TV normal aussieht. Bei vielen Feldern werden bevorzugt Kategorien mit genug Fragen gemischt; zu kleine Kategorien sind in „Kategorien wählen“ ausgegraut.
+- **1 bis 8 Kategorien** (seit 1.61). Bei 1 Kategorie bis 16, bei 2 Kategorien bis 12 Fragen je Kategorie (`MAXR()`), sonst 2–4; die Punkte 100–400 wiederholen sich dann (1.91 kurz auf 4 begrenzt, in 1.92 zurückgenommen). Beim Wechsel auf 1–2 Kategorien wird die Zeilenzahl automatisch so gewählt, dass es für alle Teams aufgeht (`bestRows()`). Die Felder einer Kategorie werden dann in mehreren Spalten nebeneinander gezeigt (`SUB()`), damit das Feld auf Handy und TV normal aussieht. Bei vielen Feldern werden bevorzugt Kategorien mit genug Fragen gemischt; zu kleine Kategorien sind in „Kategorien wählen“ ausgegraut.
 - „Kategorien wählen“ (seit 1.79): Kategorien nach Oberbegriffen gruppiert (`CATG` in `src/weihnachtsquiz.html`, Gruppen auf-/zuklappbar, Zustand in `xqpkc`), innerhalb der Gruppe alphabetisch, mit Suche (`#pkQ`, ignoriert Umlaute/Akzente, findet auch Gruppennamen) und Umschalter „Alle / Nur gewählte“. Seit 1.80 zusätzlich „Nach Gruppen / A–Z“ (`pkAZ`, gemerkt in `xqpkaz`): flache alphabetische Liste mit Gruppen-Emoji vor dem Namen. **Neue Kategorie → Namen in `CATG` eintragen**; fehlt er, landet sie automatisch bei „Weihnachten: Fest & Bräuche“ (Name klingt weihnachtlich) bzw. „Quiz allgemein“.
 - „Kategorien wählen“ zeigt hinter jedem Namen die Fragenzahl. „Neue Runde“ mischt neue Kategorien, „Neues Spiel“ setzt Punkte zurück.
 - „Rückgängig“ macht den letzten Schritt rückgängig.
@@ -214,6 +214,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.86** Knopf heißt nur „Punkte zurücksetzen“
 - **1.90** Geht das Feld nicht für alle Teams auf, entfallen vor dem ersten Feld automatisch die überzähligen Felder (`trimFit()`)
 - **1.91** Höchstens 4 Fragen je Kategorie, auch bei 1–2 Kategorien
+- **1.92** Wieder bis 16/12 Fragen bei 1/2 Kategorien (Rücknahme von 1.91)
 - **1.87–1.89** Stufe als Emoji (🧑/🧒/👶) mit Tooltip und kurzem Popup · Teambild-Emoji und Teamfarbe pro Team (Einstellungen und Handy, Nachricht `look`, Felder `t.e`/`t.c`, Listen `LOOKE`/`LOOKC`) · Teamkarten in der Punkteleiste in Teamfarbe
 
 ## 10. Testen
