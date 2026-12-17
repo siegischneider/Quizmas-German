@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 17.12.2026 · Version **1.89**
+Stand: 17.12.2026 · Version **1.90**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.89), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.90), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -212,6 +212,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.84** Kleiner Knopf „↺ Punkte zurücksetzen (alle Teamzahlen)“ unter Schätzfrage (zweimal tippen)
 - **1.85** Zurücksetzen-Knopf gilt nur für die aktuelle Teamanzahl
 - **1.86** Knopf heißt nur „Punkte zurücksetzen“
+- **1.90** Geht das Feld nicht für alle Teams auf, entfallen vor dem ersten Feld automatisch die überzähligen Felder (`trimFit()`)
 - **1.87–1.89** Stufe als Emoji (🧑/🧒/👶) mit Tooltip und kurzem Popup · Teambild-Emoji und Teamfarbe pro Team (Einstellungen und Handy, Nachricht `look`, Felder `t.e`/`t.c`, Listen `LOOKE`/`LOOKC`) · Teamkarten in der Punkteleiste in Teamfarbe
 
 ## 10. Testen
