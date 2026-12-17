@@ -13,7 +13,7 @@ const DEV=[
  {id:'android-phone',W:1080,H:1920,vw:390,vh:600,land:false},
  {id:'ipad-13',W:2752,H:2064,vw:1180,vh:920,land:true},
 ];
-const CAP=['Das Weihnachtsquiz für die ganze Familie','Über 3.800 Fragen in 67 Kategorien','Nach jeder Antwort: „Wusstest du?“','Für Erwachsene, Jugendliche und Kinder','Teams spielen per Handy mit'];
+const CAP=['Das Weihnachtsquiz für die ganze Familie','Über 6.000 Fragen in 67 Kategorien','Nach jeder Antwort: „Wusstest du?“','Für Erwachsene, Jugendliche und Kinder','Teams spielen per Handy mit'];
 const b=await chromium.launch();
 async function scenes(d){
  const ctx=await b.newContext({viewport:{width:d.vw,height:d.vh},deviceScaleFactor:3,locale:'de-DE'});
