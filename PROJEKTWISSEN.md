@@ -1,6 +1,6 @@
 # Quizmas – Das Weihnachtsquiz · Projektwissen
 
-Stand: 17.12.2026 · Version **1.95**
+Stand: 19.12.2026 · Version **1.96**
 
 Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas wissen muss: Zweck, Funktionen, Technik, Abläufe, Entscheidungen und offene Punkte. Es ist für die Wissensbasis eines Claude-Projekts gedacht.
 
@@ -34,7 +34,7 @@ Dieses Dokument fasst alles zusammen, was man zum Weiterentwickeln von Quizmas w
 ## 3. Ablauf für ein Update
 
 1. Änderung in `src/weihnachtsquiz.html` bzw. `src/fragen.json`.
-2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.95), und zwar **an zwei Stellen**:
+2. Versionsnummer erhöhen (Schema `1.xx`, aktuell 1.96), und zwar **an zwei Stellen**:
    - im sichtbaren Text `Version 1.xx` (kommt zweimal vor: Kopf/Info),
    - im Meta-Tag `<meta name="version" content="1.xx">`. Dieser Wert ist `APPV`: Quizmaster und Handys vergleichen ihn und warnen bei unterschiedlichen Versionen.
    - und **oben in der Liste `NEU`** („Was ist neu?“) einen Eintrag `{v:"1.xx",d:"TT.MM.JJJJ",p:["…"]}` ergänzen, kurz und für Spieler verständlich. Sonst sehen Nutzer nach dem Update keinen Hinweis.
@@ -140,6 +140,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **Einstellungen exportieren/importieren** (Sicherungsdatei).
 - Hinweis bei Aufruf aus einer **App-Vorschau (z. B. WhatsApp-WebView)**: Knopf „In Chrome öffnen“ plus „Link kopieren“ als Rückfall.
 - **📤 Teilen** (seit 1.63): Knopf „Teilen“ in der Werkzeugleiste, „Quizmas weiterempfehlen“ unter Info und „Quizmas teilen“ unten auf den Spieler-Handys. Öffnet einen Dialog mit QR-Code, Link, „Link verschicken …“ (Web Share API, nur wenn der Browser sie kann) und „Link kopieren“. Geteilt wird immer der Online-Link `SHARE_URL` (https://siegischneider.github.io/Quizmas-German/), auch aus der Offline-Datei. Code: `shrOpen()`, `shrClose()`.
+- **💬 Feedback & Kritik** (seit 1.96): Knopf unter Info, „💬 Feedback“ auf den Spieler-Handys und kleiner Knopf „⚑ Frage melden“ unten links im Fragefenster (füllt Kategorie, Punkte, Frage und Lösung ein). Art wählbar (Fehler in einer Frage / Kritik / Idee / Lob). Ohne eigenen Server: „Per E-Mail senden“ öffnet das E-Mail-Programm (`mailto:`) an `FB_MAIL` = **quizmas@getebe.de** (Verteilerliste bei GeTeBe), Rückfall „Text kopieren“. Angehängt werden nur Version und Art (Web-App/Store-App/Offline-Datei). Code: `fbOpen()`, `fbBody()`.
 - **Installieren**-Knopf (Android über `beforeinstallprompt`) und Anleitung für iPhone/iPad („Zum Home-Bildschirm“). Installiert läuft die App auch offline.
 
 ## 6. Wichtige Code-Stellen in `src/weihnachtsquiz.html`
@@ -219,6 +220,7 @@ Dünn besetzt und Kandidaten für Ergänzungen: Weihnachts-Hits seit 2010, Weihn
 - **1.93** Teambild-Knopf ohne Auswahl zeigt gestrichelten Kreis mit „+“ (`LK0`) statt 🎨 · über 160 Teambild-Emojis
 - **1.94** „Verlassen“ schließt das Fenster, wo der Browser es erlaubt; sonst zurück zur vorigen Seite oder Hinweis zum Schließen (✕, Alt+F4, Strg+W).
 - **1.95** Siegerehrung auf dem Treppchen nach dem Spiel (Trommelwirbel, Plätze 3→2→1, Krone, Konfetti/Schnee, Fanfare, übrige Teams als Liste; Knöpfe Neues Spiel / Neue Runde / Ergebnis teilen als Bild; „🏆 Treppchen“ in der Werkzeugleiste zeigt sie erneut). Code: `podCheck()`, `podOpen()`, `podShare()`, `st.podShown`
+- **1.96** Feedback & Kritik per E-Mail (Info, Spieler-Handy, „⚑ Frage melden“ im Fragefenster)
 
 ## 10. Testen
 
