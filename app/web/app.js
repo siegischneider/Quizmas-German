@@ -55,7 +55,7 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)tipClose()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dlg.classList.contains("open"))tipClose()});
 let prods=null,busy=false;
 async function load(){
- if(prods)return prods;
+ if(prods&&prods.length)return prods;
  const r=await call("NativePurchases","getProducts",{productIdentifiers:TIPS.map(t=>t.id),productType:"inapp"});
  const m={};for(const p of (r&&r.products)||[])m[p.identifier]=p;
  prods=TIPS.filter(t=>m[t.id]).map(t=>({...t,price:m[t.id].priceString,v:m[t.id].price||0})).sort((a,b)=>a.v-b.v);
@@ -87,13 +87,16 @@ function tipOpen(hint){
 }
 if(!NATIVE)return; /* ohne Store (z. B. Test im Browser) kein Trinkgeld */
 /* Knopf unter „Info & Hinweise“ und Anbieterhinweis */
-{const sb=$("shrBtn2");if(sb&&sb.parentNode){const p=document.createElement("p");p.innerHTML='<button class="ghost" id="tipBtn">💛 Quizmas unterstützen (Trinkgeld)</button>';sb.parentNode.after(p);$("tipBtn").onclick=()=>tipOpen(false)}}
+/* Nur anzeigen, wenn im Store wirklich Trinkgeld-Produkte aktiv sind */
+let tipOk=false;
+load().then(p=>{if(!p.length)return;tipOk=true;
+ const sb=$("shrBtn2");if(sb&&sb.parentNode){const el=document.createElement("p");el.innerHTML='<button class="ghost" id="tipBtn">💛 Quizmas unterstützen (Trinkgeld)</button>';sb.parentNode.after(el);$("tipBtn").onclick=()=>tipOpen(false)}}).catch(()=>{});
 /* Seltener Hinweis nach fertig gespielten Runden (nur Quizmaster-Gerät) */
 const isPlayer=()=>{try{return (typeof NET!=="undefined"&&NET.role==="player")||KG("xqrole")==="player"}catch(e){return false}};
 const busyUi=()=>!!document.querySelector(".open")||document.hidden;
 const DAY=864e5;
 function hintDue(){
- if(KG("xqtipped")||isPlayer())return false;
+ if(!tipOk||KG("xqtipped")||isPlayer())return false;
  const n=+(KG("xqapprounds")||0),shown=+(KG("xqtipshown")||0),last=+(KG("xqtiplast")||0);
  return n>=3&&shown<3&&Date.now()-last>60*DAY;
 }
