@@ -19,4 +19,4 @@ assert h[i:i+len(dump)]==dump
 h=h[:i-len('const FRAGEN=')]+h[i+len(dump)+2:]
 h=h.replace('D=FRAGEN;init();','fetch("fragen.json").then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{$("load").textContent="Die Fragen konnten nicht geladen werden. Bitte Seite neu laden."});',1)
 open(out+'/weihnachtsquiz.html','w',encoding='utf-8').write(h)
-json.dump(data,open(out+'/fragen.json','w',encoding='utf-8'),ensure_ascii=False)
+json.dump(data,open(out+'/fragen.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
