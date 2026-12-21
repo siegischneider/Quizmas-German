@@ -473,6 +473,9 @@ html.tv #est .eb{max-width:80vw}html.tv #estQ{font-size:4.6vh}html.tv #estRows .
 #plW{position:fixed;inset:0;z-index:99;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--gold);color:#2a1a00;text-align:center;padding:20px}
 #plW.open{display:flex}#plW b{font:400 clamp(44px,16vw,110px)/1.05 "Alfa Slab One",Georgia,serif;word-break:break-word}#plW small{font-size:18px}#plW span{font-size:14px;opacity:.7;margin-top:20px}
 #netList .nw{color:var(--gold)}#netList .nk{display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap}#netList .nk button{min-height:32px;padding:2px 10px;font-size:13px}
+#apr{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:96;width:min(560px,94vw);background:var(--deep);border:3px solid var(--gold);border-radius:16px;padding:12px 14px;display:none;flex-direction:column;gap:8px;box-shadow:0 12px 40px #000c}
+#apr.open{display:flex}#apr .aprH{color:var(--gold);font-size:18px}#apr .aprR{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#ffffff0d;border-radius:10px;padding:8px 10px}
+#apr .aprB{display:flex;gap:6px;flex-wrap:wrap}#apr .aprB button{min-height:38px;padding:4px 12px}#apr small{color:var(--mute)}#apr .nw{color:var(--gold);font-size:20px}
 #netChip.on{display:inline-flex;align-items:center;gap:6px}
 #net details.howto{background:#ffffff0f;border:1px solid var(--gold);border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:15px;line-height:1.45}
 #net details.howto summary{cursor:pointer;font-weight:800;color:var(--gold);min-height:32px;display:flex;align-items:center}
@@ -1135,7 +1138,7 @@ $("wzC").addEventListener("click",e=>{const c=e.target.closest("[data-wzc]");
 function newGame(){snap();st.teams=st.teams.map(t=>({n:t.n,s:0,lvl:LV(t),id:tid(t)}));st.turn=0;st.jokers={};newBoard(st.cats);roundStart(true);draw()}
 
 /* ===== Handy-Verbindung (WebRTC über PeerJS) ===== */
-const NET={role:null,peer:null,conns:[],code:null,last:"",team:-1,hc:null,st:null,lastTurn:-1};
+const NET={apr:[],role:null,peer:null,conns:[],code:null,last:"",team:-1,hc:null,st:null,lastTurn:-1};
 const CODECH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const APPURL=window.QZ_PWA&&/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):null;
 /* Sicherheit: 6-stelliger Raumcode aus sicherem Zufall (32^6 ≈ 1 Mrd. Möglichkeiten statt 1 Mio.) */
@@ -1148,7 +1151,7 @@ const pid=c=>"quizmas-xq-"+String(c).toLowerCase();
    Wer die App schon kannte, sieht nach einem Update einmal alle Einträge, die neuer sind als die zuletzt gesehene Version.
    Erstnutzer sehen den Hinweis nicht. Standardmäßig AUS: nur wer in den Einstellungen „„Was ist neu?“ nach Updates: an“ wählt, bekommt das Fenster automatisch. Unter Einstellungen → Info ist alles jederzeit abrufbar. */
 const NEU=[
- {v:"1.98",d:"21.12.2026",p:["▶ Vorbereitung und Spiel sind jetzt getrennt: Vor dem Spiel legst du im Startbildschirm alles fest, was sich während des Spiels nicht mehr ändern soll (Teams, Spielfeld, Kategorien, Joker, Schätzfrage). Erst mit „Spiel starten“ geht es los.","🎛️ Während des Spiels gibt es oben nur noch vier Knöpfe: ↶ Rückgängig, 🚪 Spiel beenden, 📱 Handys und ⚙️ Einstellungen. In den Einstellungen stehen nur noch Dinge, die man auch mitten im Spiel ändern darf (z. B. Timer, Applaus & Möp, Musik, Teamnamen).","🔐 Neu im Raum unter dem Reiter „🔐 Handy-Rechte“ (nur am Quizmaster-Gerät): Du legst fest, ob die Handys das Feld wählen, selbst antworten und Teamnamen, Bild & Farbe ändern dürfen. Standardmäßig ist alles erlaubt.","✕ Ausscheiden im laufenden Spiel: Unter ⚙️ → Teams scheidet ein Team mit ✕ aus. Es bleibt mit seinen Punkten sichtbar, ist aber nicht mehr dran. Mit ↩ spielt es wieder mit. Teams hinzufügen oder löschen geht nur vor dem Spiel.","🔤 Handys erkennen und sperren: Im Raum zeigt „Erkennungswort auf allen Handys zeigen“ auf jedem Handy ein eigenes Wort. In der Handy-Liste steht, welches Wort zu welchem Handy gehört. So kannst du ein fremdes Handy gezielt rauswerfen (es darf mit dem Code wieder rein) oder sperren (es kommt in diesen Raum nicht mehr rein).","🔢 Der Raumcode hat jetzt nur noch 4 Zeichen und lässt sich leichter eintippen.","🏠 Neuer Startbildschirm: Beim Öffnen von Quizmas wählst du mit großen Knöpfen „Neues Spiel“, „Spiel fortsetzen“ (wenn noch eins offen ist), „Einstellungen“ oder „Mitspielen“ fürs Handy.","🚪 „Spiel beenden“ führt zurück in den Startbildschirm. Die letzten Einstellungen sind dort schon vorausgewählt."]},
+ {v:"1.98",d:"21.12.2026",p:["▶ Vorbereitung und Spiel sind jetzt getrennt: Vor dem Spiel legst du im Startbildschirm alles fest, was sich während des Spiels nicht mehr ändern soll (Teams, Spielfeld, Kategorien, Joker, Schätzfrage). Erst mit „Spiel starten“ geht es los.","🎛️ Während des Spiels gibt es oben nur noch vier Knöpfe: ↶ Rückgängig, 🚪 Spiel beenden, 📱 Handys und ⚙️ Einstellungen. In den Einstellungen stehen nur noch Dinge, die man auch mitten im Spiel ändern darf (z. B. Timer, Applaus & Möp, Musik, Teamnamen).","🔐 Neu im Raum unter dem Reiter „🔐 Handy-Rechte“ (nur am Quizmaster-Gerät): Du legst fest, ob die Handys das Feld wählen, selbst antworten und Teamnamen, Bild & Farbe ändern dürfen. Standardmäßig ist alles erlaubt.","✕ Ausscheiden im laufenden Spiel: Unter ⚙️ → Teams scheidet ein Team mit ✕ aus. Es bleibt mit seinen Punkten sichtbar, ist aber nicht mehr dran. Mit ↩ spielt es wieder mit. Teams hinzufügen oder löschen geht nur vor dem Spiel.","✅ Neue Handys müssen jetzt am Bildschirm zugelassen werden: Oben erscheint ein Hinweis mit Team und Erkennungswort, dann „Zulassen“, „Ablehnen“ oder „Sperren“. Ein zugelassenes Handy ist fest an sein Team gebunden und kann nur noch für dieses Team antworten. Bekannte Handys kommen nach einem Verbindungsabbruch ohne neue Bestätigung wieder rein.","🎲 Jeder neu geöffnete Raum bekommt einen neuen Raumcode.","🔤 Handys erkennen und sperren: Im Raum zeigt „Erkennungswort auf allen Handys zeigen“ auf jedem Handy ein eigenes Wort. In der Handy-Liste steht, welches Wort zu welchem Handy gehört. So kannst du ein fremdes Handy gezielt rauswerfen (es darf mit dem Code wieder rein) oder sperren (es kommt in diesen Raum nicht mehr rein).","🔢 Der Raumcode hat jetzt nur noch 4 Zeichen und lässt sich leichter eintippen.","🏠 Neuer Startbildschirm: Beim Öffnen von Quizmas wählst du mit großen Knöpfen „Neues Spiel“, „Spiel fortsetzen“ (wenn noch eins offen ist), „Einstellungen“ oder „Mitspielen“ fürs Handy.","🚪 „Spiel beenden“ führt zurück in den Startbildschirm. Die letzten Einstellungen sind dort schon vorausgewählt."]},
  {v:"1.97",d:"20.12.2026",p:["🧭 Neues Spiel mit Assistent: „Neues Spiel“ führt jetzt Schritt für Schritt durch Teams, Spielfeld, Kategorien, Fragen & Timer, Schätzfrage, Ton und Handys. Vorausgewählt sind immer deine letzten Einstellungen.","📱 Ein Raumcode für alle: Unter den QR-Codes steht keine Teamnummer mehr. Wer den Code eintippt statt zu scannen, wählt danach am Handy einfach sein Team.","🎯 Kategorie am Handy wählen: Wenn ein Team dran ist, zeigt sein Handy alle offenen Felder. Einfach Kategorie und Punkte antippen – die Frage geht am Bildschirm auf.","⚙️ Die Einstellungen sind jetzt in Bereiche sortiert: Teams, Spiel, Verbindungen, Ton & Anzeige sowie App & Daten."]},
  {v:"1.96",d:"19.12.2026",p:["💬 Neu: Feedback & Kritik. Unter Einstellungen → Info, auf den Spieler-Handys und bei jeder Frage („⚑ Frage melden“) kannst du uns schreiben, was stört, was falsch ist oder was du dir wünschst."]},
  {v:"1.95",d:"17.12.2026",p:["🏆 Nach dem Spiel gibt es jetzt eine Siegerehrung auf dem Treppchen: mit Trommelwirbel, Platz 3, 2 und 1 nacheinander, Krone, Konfetti, Schnee und Fanfare. Darunter stehen die übrigen Teams. Von dort geht es direkt zu „Neues Spiel“ oder „Neue Runde“, und mit „Ergebnis teilen“ verschickst du das Ergebnis als Bild. Über „🏆 Treppchen“ oben lässt sich die Siegerehrung nochmal zeigen."]},
@@ -1214,7 +1217,7 @@ const hasPeer=()=>typeof Peer!=="undefined";
 const kvs=(k,v)=>{try{KV.set(k,v)}catch(e){}};
 const kvg=k=>{try{return KV.get(k)||""}catch(e){return ""}};
 function netStat(t){$("netStat").textContent=t||""}
-function hostUI(msg){try{hrDraw()}catch(e){}
+function hostUI(msg){try{hrDraw();aprDraw()}catch(e){}
  const on=NET.role==="host";$("netHostOff").style.display=on?"none":"";$("netHostOn").style.display=on?"":"none";
  $("netJoin").style.display=on?"none":"";$("netCode").textContent=NET.code||"----";
  if(on){const z=gate().z;$("netLock").textContent=z?"🔓 Neue Handys wieder zulassen":"🔒 Keine neuen Handys zulassen";$("netLock").classList.toggle("on",z);$("netLockT").style.display=z?"":"none";$("netQR").classList.toggle("zu",z)}
@@ -1238,7 +1241,7 @@ function hostStart(code,tries){tries=tries||0;
   const pt=setTimeout(()=>{if(!c.open){NET.pend=Math.max(0,NET.pend-1);$("netTips").open=true;hostUI("Ein Handy konnte sich nicht verbinden. Oft blockiert das WLAN direkte Verbindungen – dann am Handy mobile Daten nutzen oder ins selbe WLAN wechseln.");try{c.close()}catch(e){}}},15000);
   c.on("open",()=>{clearTimeout(pt);NET.pend=Math.max(0,NET.pend-1);hostUI();setTimeout(()=>{if(!c.qzOk)try{c.close()}catch(e){}},10000)});
   c.on("data",d=>onAct(c,d));
-  c.on("close",()=>{NET.conns=NET.conns.filter(x=>x!==c);hostUI()});c.on("error",()=>{})});
+  c.on("close",()=>{NET.conns=NET.conns.filter(x=>x!==c);if(NET.apr.includes(c))aprRm(c);hostUI()});c.on("error",()=>{})});
  /* Sicherheit: Fremde, die den Code erraten, kommen nicht mehr rein, sobald der Quizmaster neue Handys sperrt */
  p.on("disconnected",()=>setTimeout(()=>{if(NET.peer===p&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){}},3000));
  p.on("error",e=>{if(NET.peer!==p)return;const t=e&&e.type;
@@ -1274,17 +1277,37 @@ function gate(){let g=null;try{g=JSON.parse(kvg("xqgate")||"null")}catch(e){}
 const gateSave=g=>{g.k=g.k.slice(-64);g.b=g.b.slice(-64);kvs("xqgate",JSON.stringify(g))};
 function hostReject(c,r){try{c.send({t:"kick",r})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},400);NET.conns=NET.conns.filter(x=>x!==c)}
 function gateHi(c,d){const dev=typeof d.dev==="string"&&/^[a-z0-9]{8,32}$/.test(d.dev)?d.dev:"",g=gate();
- if(dev&&g.b.includes(dev)){hostReject(c,"bann");return false}
- if(g.z&&!(dev&&g.k.includes(dev))){hostReject(c,"zu");hostUI("Ein neues Handy wurde abgewiesen (neue Handys sind gesperrt).");return false}
- if(dev)NET.conns.filter(x=>x!==c&&x.qzDev===dev).forEach(x=>{try{x.close()}catch(e){}});
- NET.conns=NET.conns.filter(x=>x!==c&&!(dev&&x.qzDev===dev));
- if(NET.conns.length>=MAXC){hostReject(c,"voll");return false}
- c.qzOk=1;c.qzDev=dev;NET.conns.push(c);if(dev&&!g.k.includes(dev)){g.k.push(dev);gateSave(g)}
- try{c.send(snapState())}catch(e){}return true}
+ if(dev&&g.b.includes(dev)){hostReject(c,"bann");aprRm(c);return false}
+ const known=dev&&g.k.includes(dev);
+ if(g.z&&!known){hostReject(c,"zu");aprRm(c);hostUI("Ein neues Handy wurde abgewiesen (neue Handys sind gesperrt).");return false}
+ if(NET.conns.length>=MAXC){hostReject(c,"voll");aprRm(c);return false}
+ c.qzDev=dev;c.qzEs=d.es?1:0;c.qzReq=d.es?-1:Number.isInteger(d.team)&&d.team>=0&&d.team<st.teams.length?d.team:-1;if(typeof d.v==="string")c.qzV=d.v.slice(0,10);
+ if(known&&g.t&&g.t[dev]!==undefined){aprOk(c,g.t[dev]);return false}
+ /* Neues Handy: wartet, bis der Quizmaster es am Bildschirm zulässt */
+ if(!NET.apr.includes(c))NET.apr.push(c);
+ try{c.send({t:"wait",w:c.qzW||"",teams:st.teams.map(t=>t.n)})}catch(e){}
+ aprDraw();return false}
+function aprRm(c){NET.apr=NET.apr.filter(x=>x!==c);aprDraw()}
+function aprBindIdx(b){if(b==="E")return -1;const i=st.teams.findIndex(t=>tid(t)===b);return i}
+function aprOk(c,bind){const dev=c.qzDev,g=gate();aprRm(c);
+ if(dev){NET.conns.filter(x=>x!==c&&x.qzDev===dev).forEach(x=>{try{x.close()}catch(e){}});NET.conns=NET.conns.filter(x=>x.qzDev!==dev)}
+ c.qzOk=1;c.qzBind=bind;c.qzEs=bind==="E"?1:0;c.qzTeam=aprBindIdx(bind);NET.conns.push(c);
+ if(dev){if(!g.k.includes(dev))g.k.push(dev);g.t=g.t||{};g.t[dev]=bind;gateSave(g)}
+ try{c.send({t:"bind",es:bind==="E"?1:0,team:c.qzTeam,id:bind==="E"?"":bind})}catch(e){}
+ try{c.send(snapState())}catch(e){}hostUI();return true}
+function aprDraw(){let a=$("apr");if(!a){a=document.createElement("div");a.id="apr";a.setAttribute("role","alertdialog");a.setAttribute("aria-label","Neue Handys bestätigen");document.body.appendChild(a);
+  a.addEventListener("click",e=>{const b=e.target.closest("[data-apr]");if(!b)return;const c=NET.apr[+b.dataset.i];if(!c)return;const k=b.dataset.apr;
+   if(k==="ok"){if(!c.qzEs&&!(c.qzReq>=0))return;aprOk(c,c.qzEs?"E":tid(st.teams[c.qzReq]));toast("Handy zugelassen.");return}
+   aprRm(c);if(k==="ban"&&c.qzDev){const g=gate();if(!g.b.includes(c.qzDev)){g.b.push(c.qzDev);gateSave(g)}}hostReject(c,k==="ban"?"bann":"nein");toast(k==="ban"?"Handy gesperrt.":"Handy abgelehnt.")})}
+ NET.apr=NET.apr.filter(c=>c.open!==false);
+ if(NET.role!=="host"||!NET.apr.length){a.classList.remove("open");a.innerHTML="";return}
+ a.innerHTML=`<b class="aprH">📱 ${NET.apr.length>1?NET.apr.length+" neue Handys möchten":"Ein neues Handy möchte"} mitspielen</b>`+NET.apr.map((c,i)=>{const tn=c.qzEs?"🎯 Schätz-Handy für alle":c.qzReq>=0&&st.teams[c.qzReq]?esc(st.teams[c.qzReq].n):"";return `<div class="aprR"><span>${tn?`Team: <b>${tn}</b>`:"<i>wählt noch sein Team …</i>"}<br>Wort: <b class="nw">${esc(c.qzW||"")}</b></span><span class="aprB"><button class="show" data-apr="ok" data-i="${i}" ${tn?"":"disabled"}>✓ Zulassen</button><button class="ghost" data-apr="no" data-i="${i}">✕ Ablehnen</button><button class="ghost" data-apr="ban" data-i="${i}">⛔ Sperren</button></span></div>`}).join("")+`<small>Frag nach dem Wort, das auf dem Handy steht. Lass nur Handys zu, die du kennst.</small>`;
+ a.classList.add("open")}
 /* Sicherheit: Nachrichtenflut eines Handys bremsen (höchstens 40 Nachrichten in 10 s) */
 function rateOk(c){const n=Date.now();if(!c.qzRt||n-c.qzRt.t>10000)c.qzRt={t:n,n:0};return ++c.qzRt.n<=40}
 function onAct(c,d){if(!d||typeof d!=="object"||Array.isArray(d)||!rateOk(c))return;
- if(!c.qzOk){if(d.t!=="hi"||!gateHi(c,d))return}
+ if(!c.qzOk){if(d.t!=="hi")return;if(NET.apr.includes(c)){c.qzEs=d.es?1:0;c.qzReq=d.es?-1:Number.isInteger(d.team)&&d.team>=0&&d.team<st.teams.length?d.team:-1;aprDraw();return}if(!gateHi(c,d))return}
+ if(c.qzBind!==undefined){const bi=aprBindIdx(c.qzBind);if(c.qzBind==="E"){if(d.t!=="est"&&d.t!=="esskip"&&d.t!=="hi")return;if(d.t==="est")d.es=1}else{d.team=bi;d.es=0;if(bi<0&&d.t!=="hi")return}}
  const team=Number.isInteger(d.team)&&d.team>=0&&d.team<st.teams.length?d.team:-1;
  if(d.t==="hi"){c.qzEs=d.es?1:0;c.qzTeam=d.es?-1:team;if(typeof d.v==="string")c.qzV=d.v.slice(0,10);hostUI();return}
  if((d.t==="name"||d.t==="look")&&!HR().n)return;
@@ -1325,8 +1348,10 @@ function plConnect(){const p=NET.peer;if(!p||p.destroyed||NET.role!=="player")re
  const c=p.connect(pid(NET.code),{serialization:"json",reliable:true});NET.hc=c;
  const ct=setTimeout(()=>{if(NET.hc===c&&!c.open&&NET.role==="player"){$("plTips").open=true;plStat("Keine Verbindung zum Quizmaster. Tipp: mobile Daten einschalten oder ins selbe WLAN wechseln. Neuer Versuch …");try{c.close()}catch(e){}plAgain()}},15000);
  c.on("open",()=>{clearTimeout(ct);plStat("");$("plTips").open=false;c.send({t:"hi",team:NET.team,v:APPV,es:NET.es?1:0,dev:pdev()})});
- c.on("data",d=>{if(NET.hc!==c||!d||typeof d!=="object")return;if(d.t==="kick"){plLeave();alertNet(d.r==="zu"?"Der Quizmaster lässt gerade keine neuen Handys zu. Bitte ihn, unter „📱 Mit Handys spielen“ neue Handys wieder zuzulassen, und scanne dann noch einmal.":d.r==="voll"?"Der Raum ist voll. Es können keine weiteren Handys beitreten.":d.r==="bann"?"Der Quizmaster hat dein Handy für diesen Raum gesperrt.":"Der Quizmaster hat dein Handy aus dem Raum entfernt. Mit dem Raumcode kannst du wieder beitreten.");return}
+ c.on("data",d=>{if(NET.hc!==c||!d||typeof d!=="object")return;if(d.t==="kick"){plLeave();alertNet(d.r==="zu"?"Der Quizmaster lässt gerade keine neuen Handys zu. Bitte ihn, unter „📱 Mit Handys spielen“ neue Handys wieder zuzulassen, und scanne dann noch einmal.":d.r==="voll"?"Der Raum ist voll. Es können keine weiteren Handys beitreten.":d.r==="bann"?"Der Quizmaster hat dein Handy für diesen Raum gesperrt.":d.r==="nein"?"Der Quizmaster hat dein Handy nicht zugelassen.":"Der Quizmaster hat dein Handy aus dem Raum entfernt. Mit dem Raumcode kannst du wieder beitreten.");return}
   if(d.t==="word"&&typeof d.w==="string"){plWord(d.w.slice(0,24));return}
+  if(d.t==="wait"&&Array.isArray(d.teams)){NET.wait={w:String(d.w||"").slice(0,24),teams:d.teams.slice(0,MAXT).map(x=>String(x).slice(0,24))};NET.st=null;plDraw();return}
+  if(d.t==="bind"){NET.wait=null;NET.es=!!d.es;kvs("xqes",d.es?"1":"");if(!d.es&&Number.isInteger(d.team)&&d.team>=0){NET.team=d.team;NET.tid=typeof d.id==="string"?d.id:"";kvs("xqmyteam",String(d.team));kvs("xqmytid",NET.tid)}NET.lock=true;kvs("xqlock","1");return}
   if(d.t!=="st"||!Array.isArray(d.teams)||d.teams.length>MAXT||!d.teams.every(t=>t&&typeof t==="object"&&typeof t.n==="string"))return;NET.st=d;plDraw()});
  c.on("close",()=>{if(NET.hc===c&&NET.role==="player"){plStat("Verbindung verloren – verbinde neu …");plAgain()}});
  c.on("error",()=>{});
@@ -1337,7 +1362,10 @@ function plAgain(){clearTimeout(plRetry);plRetry=setTimeout(()=>{const p=NET.pee
 function plLeave(){NET.role=null;NET.lock=false;kvs("xqlock","");kvs("xqrole","");kvs("xqjoin","");clearTimeout(plRetry);const p=NET.peer;NET.peer=null;NET.hc=null;NET.st=null;try{p&&p.destroy()}catch(e){}$("pl").classList.remove("open")}
 const pdev=()=>{let d=kvg("xqdev");if(!/^[a-z0-9]{8,32}$/.test(d||"")){d=rndStr(16,"abcdefghijklmnopqrstuvwxyz0123456789");kvs("xqdev",d)}return d};
 function plSend(o){const c=NET.hc;if(c&&c.open)try{c.send(Object.assign({team:NET.team,dev:pdev()},o))}catch(e){}}
-function plDraw(){const s=NET.st;if(!s)return;
+function plWaitDraw(){const d=NET.wait;$("plVer").style.display="none";$("plTeamH").textContent=NET.es?"🎯 Schätz-Handy für alle Teams":NET.team<0?"👇 Welches Team seid ihr? Tippt auf euren Teamnamen:":"Euer Team:";$("plRenBtn").style.display="none";$("plLookBtn").style.display="none";
+ $("plTeams").innerHTML=d.teams.map((n,i)=>`<button data-pt="${i}" class="${i===NET.team&&!NET.es?"me":""}" style="--c:${pcol(i)}"><span>${esc(n)}</span><i></i></button>`).join("");
+ $("plCard").innerHTML=`<div class="wait">${NET.team<0&&!NET.es?"☝️ Wählt zuerst oben euer Team.":"⏳ Warte, bis der Quizmaster dieses Handy am Bildschirm zulässt …"}<br><br><small style="color:var(--mute)">Euer Erkennungswort</small><br><b style="color:var(--gold);font:400 34px 'Alfa Slab One',Georgia,serif">${esc(d.w)}</b><br><small style="color:var(--mute)">Sagt dieses Wort dem Quizmaster.</small></div>`}
+function plDraw(){const s=NET.st;if(!s){if(NET.wait)plWaitDraw();return}
  if(!s.hv){$("plVer").style.display="";$("plVerT").textContent="Der Quizmaster nutzt eine ältere Quizmas-Version. Bitte dort die Seite neu laden, sonst funktioniert nicht alles.";$("plVerGo").style.display="none"}else if(APPV&&s.hv!==APPV){$("plVerGo").style.display="";$("plVer").style.display="";$("plVerT").textContent=`Dieses Handy hat Version ${APPV}, der Quizmaster ${s.hv}. Bitte neu laden, sonst funktioniert nicht alles.`}else $("plVer").style.display="none";
  {const ids=s.teams.map(t=>t.id);if(NET.tid){const j=ids.indexOf(NET.tid);if(j>=0&&j!==NET.team){NET.team=j;kvs("xqmyteam",j)}else if(j<0&&(s.gone||[]).includes(NET.tid)){NET.team=-1;NET.tid="";NET.lock=false;kvs("xqlock","");kvs("xqmyteam","");kvs("xqmytid","")}}
   if(NET.team>=0&&ids[NET.team]&&NET.tid!==ids[NET.team]){NET.tid=ids[NET.team];kvs("xqmytid",NET.tid)}}
@@ -1346,7 +1374,7 @@ function plDraw(){const s=NET.st;if(!s)return;
  const mine=NET.team>=0&&s.turn===NET.team;
  if(mine&&NET.lastTurn!==s.turn){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
  NET.lastTurn=s.turn;
- $("plTeamH").textContent=NET.lock?"Dein Team (vom Quizmaster per QR-Code festgelegt):":NET.team<0?"👇 Welches Team seid ihr? Tippt auf euren Teamnamen:":"Dein Team (antippen zum Wechseln):";
+ $("plTeamH").textContent=NET.lock?"Dein Team (vom Quizmaster festgelegt):":NET.team<0?"👇 Welches Team seid ihr? Tippt auf euren Teamnamen:":"Dein Team (antippen zum Wechseln):";
  const hrN=!s.hr||s.hr.n,hrA=!s.hr||s.hr.a;$("plRenBtn").style.display=NET.team>=0&&hrN?"":"none";$("plLookBtn").style.display=NET.team>=0&&hrN&&s.hv&&s.teams[0]&&"c" in s.teams[0]?"":"none";
  $("plTeams").innerHTML=s.teams.map((t,i)=>`<button data-pt="${i}" class="${i===NET.team?"me":""}${i===s.turn?" turn":""}" style="--c:${pcol(i)}"><span>${teH(t)}${esc(t.n)}</span><i>${+t.s||0}</i></button>`).join("")+(NET.lock?"":`<button data-eson="1" style="--c:var(--gold)"><span>🎯 Schätz-Handy für alle</span><i>›</i></button>`);
  const q=s.q,turnN=s.teams[s.turn]?esc(s.teams[s.turn].n):"";
@@ -1401,7 +1429,7 @@ function plEst(s){const e=s.est,box=$("plEstIn"),keep=box?box.value:null,foc=box
  const nb=$("plEstIn");if(nb&&keep!==null){nb.value=keep;if(foc){nb.focus()}}}
 function alertNet(t){netStat(t);$("netJoinMsg").textContent=t||"";$("net").classList.add("open")}
 $("pl").addEventListener("click",e=>{
- const t=e.target.closest("[data-pt]");if(t&&NET.lock)return;if(t){NET.team=+t.dataset.pt;NET.tid="";kvs("xqmytid","");kvs("xqmyteam",NET.team);plSend({t:"hi",v:APPV});plDraw();return}
+ const t=e.target.closest("[data-pt]");if(t&&NET.lock&&!NET.wait)return;if(t){NET.team=+t.dataset.pt;NET.tid="";kvs("xqmytid","");kvs("xqmyteam",NET.team);plSend({t:"hi",v:APPV});plDraw();return}
  const pk=e.target.closest("[data-pk]");if(pk&&!pk.disabled){plSend({t:"act",a:"cell",k:pk.dataset.pk});$("plBd")&&$("plBd").querySelectorAll("button").forEach(b=>b.disabled=true);return}
  const o=e.target.closest("[data-po]");if(o&&!o.disabled){plSend({t:"act",a:"pick",o:+o.dataset.po});o.disabled=true;return}
  const a=e.target.closest("[data-pa]");if(a){plSend({t:"act",a:a.dataset.pa});a.disabled=true}});
@@ -1417,7 +1445,7 @@ $("netBtn").onclick=()=>{$("settings").classList.remove("open");hostUI();$("net"
 $("netChip").onclick=()=>{hostUI();$("net").classList.add("open")};
 $("netX").onclick=()=>$("net").classList.remove("open");
 $("net").addEventListener("click",e=>{if(e.target.id==="net")$("net").classList.remove("open")});
-$("netOpen").onclick=()=>hostStart();
+$("netOpen").onclick=()=>hostStart(mkCode());
 document.querySelector("#net .ntabs").addEventListener("click",e=>{const b=e.target.closest("[data-ntab]");if(!b)return;const r=b.dataset.ntab==="r";$("netHostOn").classList.toggle("hrT",r);document.querySelectorAll("#net [data-ntab]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)})});
 $("netHR").addEventListener("click",e=>{const b=e.target.closest("[data-hr]");if(!b)return;const h=HR(),k=b.dataset.hr;h[k]=!h[k];kvs("xqhr",JSON.stringify({f:h.f?1:0,a:h.a?1:0,n:h.n?1:0}));hrDraw()});
 let banArm=-1,banT=0;
