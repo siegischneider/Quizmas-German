@@ -576,17 +576,36 @@ html.live #wzTeams .trow,html.live #rndNames,html.live #startBtn,html.live #ordB
 #endDlg p{color:var(--mute);margin:0 0 14px}
 #endDlg .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 </style>
-<div id="endDlg" role="alertdialog" aria-modal="true" aria-labelledby="endH"><div class="lb"><h2 id="endH">Spiel beenden?</h2><p>Der Punktestand wird gelöscht und es geht zurück zum Startbildschirm. Dort sind deine letzten Einstellungen schon vorausgewählt.</p><div class="btns"><button class="show" id="endNo">Weiterspielen</button><button class="ghost" id="endYes">🚪 Spiel beenden</button></div></div></div>
+<style>
+#home{position:fixed;inset:0;z-index:31;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:radial-gradient(ellipse at 50% 25%,#1d6b4c 0,#0d3326 60%,#061a12 100%);overflow:auto}
+#home.open{display:flex}
+#home .hl{width:min(520px,86vw)}#home .hl svg{width:100%;height:auto}
+#home .hsub{color:var(--mute);text-align:center;margin:-6px 0 8px;font-size:15px}
+#home .hb{display:flex;flex-direction:column;gap:12px;width:min(420px,100%)}
+#home .hb button{min-height:72px;font-size:24px;font-weight:800;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+#home .hb button small{display:block;font-size:14px;font-weight:400;opacity:.85}
+#home .hb .big{background:var(--gold);color:#2a1a00;border:0}
+#home .hb .sm{min-height:54px;font-size:18px}
+#home .hrow{display:flex;gap:12px}#home .hrow button{flex:1}
+#settings.onhome{z-index:45}
+</style>
+<div id="home" role="dialog" aria-modal="true" aria-label="Startbildschirm"><div class="hl" aria-hidden="true"></div><div class="hsub" id="homeSub"></div>
+ <div class="hb">
+  <button class="big" id="homeGo" style="display:none"><span>▶ Spiel fortsetzen<small id="homeGoT"></small></span></button>
+  <button class="show" id="homeNew">🎄 Neues Spiel</button>
+  <div class="hrow"><button class="ghost sm" id="homeSet">⚙️ Einstellungen</button><button class="ghost sm" id="homeMit">📱 Mitspielen</button></div>
+ </div></div>
+<div id="endDlg" role="alertdialog" aria-modal="true" aria-labelledby="endH"><div class="lb"><h2 id="endH">Spiel beenden?</h2><p>Der Punktestand wird gelöscht und es geht zurück zum Startbildschirm. Bei „Neues Spiel“ sind deine letzten Einstellungen schon vorausgewählt.</p><div class="btns"><button class="show" id="endNo">Weiterspielen</button><button class="ghost" id="endYes">🚪 Spiel beenden</button></div></div></div>
 <div id="wz" role="dialog" aria-modal="true" aria-labelledby="wzT"><div class="wzb">
- <div class="wzh"><button class="ghost wzmit" id="wzMit" title="Mit diesem Handy bei einem Spiel mitspielen">📱 Mitspielen</button><small id="wzN"></small><h2 id="wzT"></h2><p id="wzP"></p><div class="wzdots" id="wzD"></div></div>
+ <div class="wzh"><small id="wzN"></small><h2 id="wzT"></h2><p id="wzP"></p><div class="wzdots" id="wzD"></div></div>
  <div class="wzc" id="wzC"></div>
- <div class="wzf"><span class="sp"></span><button class="ghost" id="wzBack">‹ Zurück</button><button class="show" id="wzNext">Weiter ›</button></div>
+ <div class="wzf"><button class="ghost" id="wzHome" title="Zurück zum Startbildschirm">🏠 Start</button><span class="sp"></span><button class="ghost" id="wzBack">‹ Zurück</button><button class="show" id="wzNext">Weiter ›</button></div>
 </div></div>
 <div id="net" role="dialog" aria-modal="true" aria-labelledby="netH"><div class="nb">
  <h2 id="netH">📱 Mit Handys spielen</h2>
  <details class="howto" id="netHow" open><summary>❓ So verbindet ihr die Handys – in 3 Schritten</summary><ol>
 <li><b>Am Gerät mit dem Spielfeld</b> (dem Quizmaster, z. B. am Fernseher oder Laptop): unten bei Ⓐ auf „Raum öffnen“ tippen. Es erscheint <b>ein Raumcode für alle</b> und für jedes Team ein eigener QR-Code.</li>
-<li><b>An jedem Team-Handy:</b> Quizmas öffnen (App oder Webseite), im Startbildschirm oben rechts auf „📱 Mitspielen“ tippen (im laufenden Spiel auf 📱) und bei Ⓑ „📷 QR-Code scannen“ wählen. Den QR-Code <b>des eigenen Teams</b> scannen – fertig, das Handy ist im richtigen Team.</li>
+<li><b>An jedem Team-Handy:</b> Quizmas öffnen (App oder Webseite), im Startbildschirm auf „📱 Mitspielen“ tippen (im laufenden Spiel oben auf 📱) und bei Ⓑ „📷 QR-Code scannen“ wählen. Den QR-Code <b>des eigenen Teams</b> scannen – fertig, das Handy ist im richtigen Team.</li>
 <li><b>Keine Kamera?</b> Am Handy bei Ⓑ den Raumcode eintippen, „Beitreten“ und dann das eigene Team antippen.</li>
 </ol><p>✅ Geklappt hat es, wenn hier unter dem QR-Code des Teams „📱 1 verbunden“ steht. Am Handy erscheinen dann die Fragen, sobald das Team dran ist. Alle Geräte brauchen Internet – im Zweifel mobile Daten statt WLAN nutzen.</p></details>
  <div class="sec" id="netHost">
@@ -1059,7 +1078,7 @@ const WZS=[
  {t:"Ton & Musik",p:"Applaus, Möp, Musik und Lied. Auch das geht später noch unter ⚙️.",n:["wzTon"]},
  {t:"Mit Handys spielen?",p:"Jedes Team kann mit einem eigenen Handy antworten. Das geht auch später noch über 📱.",x:"net"},
  {t:"Alles bereit!",p:"Prüfe deine Auswahl. Mit „Spiel starten“ geht es los, alle Teams beginnen bei 0 Punkten.",x:"sum",n:["wzCfg"]}];
-function wzOpen(){if(WZ.on)return;$("wz").classList.add("setup");document.documentElement.classList.remove("live");$("settings").classList.remove("open");$("setBtn").setAttribute("aria-expanded",false);WZ.on=true;WZ.i=0;WZ.cats="rand";$("wz").classList.add("open");wzDraw()}
+function wzOpen(){if(WZ.on)return;homeClose();$("wz").classList.add("setup");document.documentElement.classList.remove("live");$("settings").classList.remove("open");$("setBtn").setAttribute("aria-expanded",false);WZ.on=true;WZ.i=0;WZ.cats="rand";$("wz").classList.add("open");wzDraw()}
 function wzPark(){WZ.home.forEach(([n,ph])=>{ph.parentNode.insertBefore(n,ph);ph.remove()});WZ.home=[];$("estNowW").style.display=""}
 function wzClose(){wzPark();WZ.on=false;$("wz").classList.remove("open");$("picker").classList.remove("wzup");$("apply").textContent="Runde starten"}
 function wzDraw(){wzPark();const S=WZS[WZ.i],C=$("wzC");C.innerHTML="";
@@ -1069,7 +1088,7 @@ function wzDraw(){wzPark();const S=WZS[WZ.i],C=$("wzC");C.innerHTML="";
  $("estNowW").style.display="none";
  if(S.x==="cats"){const d=document.createElement("div");d.className="teamset";d.innerHTML=`<span>Kategorien</span><button class="ghost" data-wzc="rand" aria-pressed="${WZ.cats==="rand"}">${WZ.cats==="rand"?"✓ ":""}🎲 Zufällig auswählen</button><button class="ghost" data-wzc="keep" aria-pressed="${WZ.cats==="keep"}">${WZ.cats==="keep"?"✓ ":""}🔁 Wie zuletzt: ${esc(st.cats.map(c=>D[c]&&D[c].n||"").filter(Boolean).join(", "))}</button><button class="ghost" data-wzc="pick">✋ Selbst auswählen …</button>`;C.appendChild(d)}
  if(S.x==="net"){const on=NET.role==="host"&&NET.code,n=NET.conns.length;const d=document.createElement("div");d.className="wzbox";
-  d.innerHTML=(on?`✅ Der Raum ist offen. Raumcode für alle: <b>${esc(NET.code)}</b><br>${n?`📱 ${n} ${n>1?"Handys":"Handy"} verbunden`:"Noch kein Handy verbunden."}<br><br>`:"")+`<b>So geht's:</b><br>1. Tippe auf „${on?"QR-Codes & Handys anzeigen":"Ja, Handys verbinden"}“. Dann erscheinen ein Raumcode für alle und für jedes Team ein eigener QR-Code.<br>2. Jedes Team öffnet Quizmas auf <b>einem</b> Handy, tippt oben rechts auf „📱 Mitspielen“ und dann auf „📷 QR-Code scannen“.<br>3. Den QR-Code des eigenen Teams scannen – fertig. Ohne Kamera: Raumcode eingeben und danach das eigene Team antippen.<br>4. Wer dran ist, wählt Kategorie und Punkte direkt am Handy (oder hier am Bildschirm).<br><small style="color:var(--mute)">Ohne Handys antwortet jedes Team einfach hier am Bildschirm.</small>`;C.appendChild(d);
+  d.innerHTML=(on?`✅ Der Raum ist offen. Raumcode für alle: <b>${esc(NET.code)}</b><br>${n?`📱 ${n} ${n>1?"Handys":"Handy"} verbunden`:"Noch kein Handy verbunden."}<br><br>`:"")+`<b>So geht's:</b><br>1. Tippe auf „${on?"QR-Codes & Handys anzeigen":"Ja, Handys verbinden"}“. Dann erscheinen ein Raumcode für alle und für jedes Team ein eigener QR-Code.<br>2. Jedes Team öffnet Quizmas auf <b>einem</b> Handy, tippt im Startbildschirm auf „📱 Mitspielen“ und dann auf „📷 QR-Code scannen“.<br>3. Den QR-Code des eigenen Teams scannen – fertig. Ohne Kamera: Raumcode eingeben und danach das eigene Team antippen.<br>4. Wer dran ist, wählt Kategorie und Punkte direkt am Handy (oder hier am Bildschirm).<br><small style="color:var(--mute)">Ohne Handys antwortet jedes Team einfach hier am Bildschirm.</small>`;C.appendChild(d);
   const b=document.createElement("button");b.className="show";b.id="wzNet";b.textContent=on?"📱 QR-Codes & Handys anzeigen":"📱 Ja, Handys verbinden";C.appendChild(b);
   const b2=document.createElement("button");b2.className="ghost";b2.dataset.wzskip="1";b2.textContent="Nein, ohne Handys spielen ›";C.appendChild(b2)}
  if(S.x==="sum"){const L=LAY(),txt=b=>$(b)?$(b).textContent:"";const d=document.createElement("div");d.className="wzbox";
@@ -1079,13 +1098,26 @@ function wzDraw(){wzPark();const S=WZS[WZ.i],C=$("wzC");C.innerHTML="";
  $("wzNext").textContent=WZ.i===WZS.length-1?"🎄 Spiel starten":"Weiter ›";
 }
 function wzStart(){const rnd=WZ.cats==="rand";wzClose();if(rnd)st.cats=randCats();newGame();kvs("xqlive","1");document.documentElement.classList.add("live");save()}
-function endGame(){$("endDlg").classList.remove("open");if(cur)close();kvs("xqlive","");if(typeof podClose==="function"&&$("pod").classList.contains("open"))podClose();st.teams.forEach(t=>t.s=0);save();draw();wzOpen()}
+function homeOpen(){if(WZ.on)wzClose();const live=kvg("xqlive")==="1";
+ {const hl=$("home").querySelector(".hl");if(!hl.firstChild)hl.innerHTML=document.querySelector("header h1").innerHTML}
+ $("homeSub").textContent=`${D.reduce((s,c)=>s+c.q.length,0)} Fragen · ${D.length} Kategorien`;
+ $("homeGo").style.display=live?"":"none";
+ if(live){const L=LAY(),n=Object.keys(st.done||{}).length;$("homeGoT").textContent=`${st.teams.map(t=>t.n).join(", ")} · ${n} von ${L.cols*L.rows} Feldern gespielt`}
+ $("homeNew").className=live?"ghost":"big";
+ document.documentElement.classList.toggle("live",live);$("home").classList.add("open")}
+function homeClose(){$("home").classList.remove("open");$("settings").classList.remove("onhome")}
+$("homeGo").onclick=()=>{homeClose();document.documentElement.classList.add("live");draw()};
+$("homeNew").onclick=()=>{homeClose();wzOpen()};
+$("homeMit").onclick=()=>{hostUI();$("net").classList.add("open")};
+$("homeSet").onclick=e=>{e.stopPropagation();$("settings").classList.add("onhome");$("setBtn").onclick(e);const S=$("settings");S.style.left=Math.round(Math.max(8,(innerWidth-S.offsetWidth)/2))+"px";S.style.top="40px"};
+$("wzHome").onclick=()=>{wzClose();homeOpen()};
+function endGame(){$("endDlg").classList.remove("open");if(cur)close();kvs("xqlive","");if(typeof podClose==="function"&&$("pod").classList.contains("open"))podClose();st.teams.forEach(t=>{t.s=0;delete t.out});save();draw();homeOpen()}
 function phaseInit(){let live;if(kvg("xqlivev")!=="1"){live=!!(st&&Object.keys(st.done||{}).length);kvs("xqlivev","1");kvs("xqlive",live?"1":"")}else live=kvg("xqlive")==="1";
- if(live)document.documentElement.classList.add("live");else wzOpen()}
+ homeOpen()}
 $("endBtn").onclick=()=>{$("endDlg").classList.add("open");$("endNo").focus()};
 $("endNo").onclick=()=>$("endDlg").classList.remove("open");
 $("endYes").onclick=endGame;
-$("wzMit").onclick=()=>{hostUI();$("net").classList.add("open")};
+
 $("wzNext").onclick=()=>{if(WZ.i>=WZS.length-1){wzStart();return}WZ.i++;wzDraw()};
 $("wzD").addEventListener("click",e=>{const d=e.target.closest("[data-wzi]");if(d){WZ.i=+d.dataset.wzi;wzDraw()}});
 $("wzBack").onclick=()=>{if(WZ.i>0){WZ.i--;wzDraw()}};
@@ -1112,7 +1144,7 @@ const pid=c=>"quizmas-xq-"+String(c).toLowerCase();
    Wer die App schon kannte, sieht nach einem Update einmal alle Einträge, die neuer sind als die zuletzt gesehene Version.
    Erstnutzer sehen den Hinweis nicht. Standardmäßig AUS: nur wer in den Einstellungen „„Was ist neu?“ nach Updates: an“ wählt, bekommt das Fenster automatisch. Unter Einstellungen → Info ist alles jederzeit abrufbar. */
 const NEU=[
- {v:"1.98",d:"21.12.2026",p:["▶ Vorbereitung und Spiel sind jetzt getrennt: Vor dem Spiel legst du im Startbildschirm alles fest, was sich während des Spiels nicht mehr ändern soll (Teams, Spielfeld, Kategorien, Joker, Schätzfrage). Erst mit „Spiel starten“ geht es los.","🎛️ Während des Spiels gibt es oben nur noch vier Knöpfe: ↶ Rückgängig, 🚪 Spiel beenden, 📱 Handys und ⚙️ Einstellungen. In den Einstellungen stehen nur noch Dinge, die man auch mitten im Spiel ändern darf (z. B. Timer, Applaus & Möp, Musik, Teamnamen).","🔐 Neu im Raum unter dem Reiter „🔐 Handy-Rechte“ (nur am Quizmaster-Gerät): Du legst fest, ob die Handys das Feld wählen, selbst antworten und Teamnamen, Bild & Farbe ändern dürfen. Standardmäßig ist alles erlaubt.","✕ Ausscheiden im laufenden Spiel: Unter ⚙️ → Teams scheidet ein Team mit ✕ aus. Es bleibt mit seinen Punkten sichtbar, ist aber nicht mehr dran. Mit ↩ spielt es wieder mit. Teams hinzufügen oder löschen geht nur vor dem Spiel.","🚪 „Spiel beenden“ führt zurück in den Startbildschirm. Die letzten Einstellungen sind dort schon vorausgewählt."]},
+ {v:"1.98",d:"21.12.2026",p:["▶ Vorbereitung und Spiel sind jetzt getrennt: Vor dem Spiel legst du im Startbildschirm alles fest, was sich während des Spiels nicht mehr ändern soll (Teams, Spielfeld, Kategorien, Joker, Schätzfrage). Erst mit „Spiel starten“ geht es los.","🎛️ Während des Spiels gibt es oben nur noch vier Knöpfe: ↶ Rückgängig, 🚪 Spiel beenden, 📱 Handys und ⚙️ Einstellungen. In den Einstellungen stehen nur noch Dinge, die man auch mitten im Spiel ändern darf (z. B. Timer, Applaus & Möp, Musik, Teamnamen).","🔐 Neu im Raum unter dem Reiter „🔐 Handy-Rechte“ (nur am Quizmaster-Gerät): Du legst fest, ob die Handys das Feld wählen, selbst antworten und Teamnamen, Bild & Farbe ändern dürfen. Standardmäßig ist alles erlaubt.","✕ Ausscheiden im laufenden Spiel: Unter ⚙️ → Teams scheidet ein Team mit ✕ aus. Es bleibt mit seinen Punkten sichtbar, ist aber nicht mehr dran. Mit ↩ spielt es wieder mit. Teams hinzufügen oder löschen geht nur vor dem Spiel.","🏠 Neuer Startbildschirm: Beim Öffnen von Quizmas wählst du mit großen Knöpfen „Neues Spiel“, „Spiel fortsetzen“ (wenn noch eins offen ist), „Einstellungen“ oder „Mitspielen“ fürs Handy.","🚪 „Spiel beenden“ führt zurück in den Startbildschirm. Die letzten Einstellungen sind dort schon vorausgewählt."]},
  {v:"1.97",d:"20.12.2026",p:["🧭 Neues Spiel mit Assistent: „Neues Spiel“ führt jetzt Schritt für Schritt durch Teams, Spielfeld, Kategorien, Fragen & Timer, Schätzfrage, Ton und Handys. Vorausgewählt sind immer deine letzten Einstellungen.","📱 Ein Raumcode für alle: Unter den QR-Codes steht keine Teamnummer mehr. Wer den Code eintippt statt zu scannen, wählt danach am Handy einfach sein Team.","🎯 Kategorie am Handy wählen: Wenn ein Team dran ist, zeigt sein Handy alle offenen Felder. Einfach Kategorie und Punkte antippen – die Frage geht am Bildschirm auf.","⚙️ Die Einstellungen sind jetzt in Bereiche sortiert: Teams, Spiel, Verbindungen, Ton & Anzeige sowie App & Daten."]},
  {v:"1.96",d:"19.12.2026",p:["💬 Neu: Feedback & Kritik. Unter Einstellungen → Info, auf den Spieler-Handys und bei jeder Frage („⚑ Frage melden“) kannst du uns schreiben, was stört, was falsch ist oder was du dir wünschst."]},
  {v:"1.95",d:"17.12.2026",p:["🏆 Nach dem Spiel gibt es jetzt eine Siegerehrung auf dem Treppchen: mit Trommelwirbel, Platz 3, 2 und 1 nacheinander, Krone, Konfetti, Schnee und Fanfare. Darunter stehen die übrigen Teams. Von dort geht es direkt zu „Neues Spiel“ oder „Neue Runde“, und mit „Ergebnis teilen“ verschickst du das Ergebnis als Bild. Über „🏆 Treppchen“ oben lässt sich die Siegerehrung nochmal zeigen."]},
@@ -1757,7 +1789,7 @@ async function podShare(){try{await document.fonts.load("76px 'Alfa Slab One'");
  try{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("📷 Ergebnis als Bild gespeichert.")}catch(e){toast("Teilen hat leider nicht geklappt.")}}
 $("pod").addEventListener("click",e=>{const id=e.target.closest("button")&&e.target.closest("button").id;
  if(id==="podX"){podClose();draw();return}
- if(id==="podNG"){podClose();endGame();return}
+ if(id==="podNG"){podClose();endGame();homeClose();wzOpen();return}
  if(id==="podNR"){podClose();$("shuffle").onclick();return}
  if(id==="podSh"){podShare();return}
  if(!id)podSkip()});
