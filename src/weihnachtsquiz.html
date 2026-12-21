@@ -588,6 +588,7 @@ html.live #wzTeams .trow,html.live #rndNames,html.live #startBtn,html.live #ordB
 #home .hb .sm{min-height:54px;font-size:18px}
 #home .hrow{display:flex;gap:12px}#home .hrow button{flex:1}
 #settings.onhome{z-index:45}
+html:not(.live) #board,html:not(.live) #teams{visibility:hidden}
 </style>
 <div id="home" role="dialog" aria-modal="true" aria-label="Startbildschirm"><div class="hl" aria-hidden="true"></div><div class="hsub" id="homeSub"></div>
  <div class="hb">
@@ -1255,7 +1256,7 @@ function snapState(){
    can:rev?null:{hint:vis("hint")?$("hint").textContent:"",joker:vis("joker")?$("joker").textContent:"",strike:vis("strike")?$("strike").textContent:""},
    tm:$("timer").classList.contains("on")?$("tnum").textContent:""}}
  let es=null;if(st.est&&SCHAETZ[st.est.i]){const E=st.est,S=SCHAETZ[E.i];es={id:E.i,q:S[0],u:S[2],r:E.r,pts:estPts.slice(0,st.teams.length),lk:st.teams.map((_,i)=>E.g[i]?1:0)};if(E.r){es.a=S[1];es.n=S[3];es.L=estRank().map(x=>({t:x.t,v:x.v,d:x.d,rk:x.rk,p:x.p}))}}
- let bd=null;if(!cur&&!st.est){const L=LAY();bd={c:st.cats.map(c=>D[c]?D[c].n:""),p:Array.from({length:L.rows},(_,r)=>PTS(r,L.rows)),o:Object.keys(st.pick).filter(k=>st.done[k]===undefined)}}
+ let bd=null;if(!cur&&!st.est&&document.documentElement.classList.contains("live")&&!$("home").classList.contains("open")){const L=LAY();bd={c:st.cats.map(c=>D[c]?D[c].n:""),p:Array.from({length:L.rows},(_,r)=>PTS(r,L.rows)),o:Object.keys(st.pick).filter(k=>st.done[k]===undefined)}}
  return {t:"st",hv:APPV,bd,hr:HR(),teams:st.teams.map((x,i)=>({n:x.n,s:x.s,id:tid(x),j:LV(x)!==2&&jokFree(i),e:TE(x),c:TCc(x,i)})),gone:st.gone||[],turn:st.turn,q,est:es};
 }
 setInterval(()=>{if(NET.role!=="host"||!NET.conns.length)return;const o=snapState(),s=JSON.stringify(o);if(s===NET.last)return;NET.last=s;NET.conns.forEach(c=>{try{if(c.open)c.send(o)}catch(e){}})},300);
@@ -1288,7 +1289,7 @@ function onAct(c,d){if(!d||typeof d!=="object"||Array.isArray(d)||!rateOk(c))ret
  if(d.t==="est"){if(team<0||!st.est||st.est.r||st.est.i!==d.id)return;if(d.es){c.qzEs=1}else c.qzTeam=team;if(st.est.skip)delete st.est.skip[team];const v=Number(d.v);if(!isFinite(v)||Math.abs(v)>1e12)return;st.est.g[team]={v,src:"h"};if(st.est.cur===team)st.est.ph="hand";save();estDraw();return}
  if(d.t!=="act")return;c.qzTeam=team;
  if(d.a==="cell"&&!HR().f)return;if(d.a!=="cell"&&!HR().a)return;
- if(d.a==="cell"){if(cur||team!==st.turn||st.est||(typeof WZ!=="undefined"&&WZ.on)||typeof d.k!=="string"||!/^\d{1,2}-\d{1,2}$/.test(d.k))return;const b=$("board").querySelector(`.cell[data-k="${d.k}"]`);if(b)b.click();return}
+ if(d.a==="cell"){if(!document.documentElement.classList.contains("live")||$("home").classList.contains("open")||cur||team!==st.turn||st.est||(typeof WZ!=="undefined"&&WZ.on)||typeof d.k!=="string"||!/^\d{1,2}-\d{1,2}$/.test(d.k))return;const b=$("board").querySelector(`.cell[data-k="${d.k}"]`);if(b)b.click();return}
  if(!cur||team!==st.turn||$("pay").style.display==="block")return;
  if(d.a==="pick"&&Number.isInteger(d.o)){const b=$("opts").querySelector(`button[data-o="${d.o}"]`);if(b&&!b.disabled)b.click()}
  else if(d.a==="hint"||d.a==="joker"||d.a==="strike"){const b=$(d.a);if(b.style.display!=="none")b.click()}
