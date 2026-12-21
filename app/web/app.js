@@ -30,6 +30,7 @@ if(PLAT==="android"){const y=$("leaveYes");if(y){const old=y.onclick;y.onclick=e
 
 /* ===== Trinkgeld ===== */
 const TIPS=[
+ {id:"tip_zimtstern",e:"⭐",n:"Ein Zimtstern"},
  {id:"tip_lebkuchen",e:"❤️",n:"Ein Lebkuchenherz"},
  {id:"tip_kinderpunsch",e:"☕",n:"Ein Becher Kinderpunsch"},
  {id:"tip_stollen",e:"🎁",n:"Ein ganzer Christstollen"}];
